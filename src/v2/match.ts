@@ -2,7 +2,8 @@ import {createTacticalDirector,canOpenFire} from './tactics';
 import type { ItemState, TeamMatchResult, ClassType } from '../types';
 import { random, hash, emptyStats, ENGINE_VERSION, type MatchInput, type MatchRecord, type Agent, type Point, type WorldItem, type MatchEventV2, type Frame } from './model';
 import {distance,clamp} from './map';
-import {selectArena,navigation,zoneAt} from './arenas';
+import {selectArena,navigation} from './arenas';
+import {zonePlan,zoneAtV27,teamZone} from './zone';
 import {awarenessRating,updateLook,perceive,inView,facePoint,visionRange,hearingRange} from './perception';
 import {createExtractionSystem,EXTRACTION_SECONDS} from './extraction';
 import {HEALS,HEAL_ORDER,applyHeal,canHealShield,chooseHeal,healCapacity,kitSize,maxShield,maxShieldForArmor,startingHeals,weaponProfile} from './health';
@@ -50,13 +51,39 @@ export function simulate(input:MatchInput, recordFrames=true):MatchRecord {
     CACHES.forEach((p,i)=>{const tier=2+Math.floor(rng()*3);const category=i%2===0?'weapon':'armor';const item:ItemState={id:`${input.id}:cache${i}`,name:`${['Precision rifle','Composite armor'][i%2]} · T${tier}`,tier,category,modifier:tier*6};items.push({id:item.id,kind:'equipment',name:item.name,state:'ground',value:tier*1200,item,...p});
       items.push({id:`${input.id}:supply${i}`,kind:'supply',name:'Medical supplies',state:'ground',value:0,supply:{cell:2,battery:i%2,syringe:1,medkit:i%3===2?1:0},...nearest({x:p.x+14,y:p.y+10})});});
   }
-  const director=createTacticalDirector(input,MAP,agents,items,s=>emit('decision',`${teamNames[s.teamId]} · ${s.plan}: ${s.reason}`,{actor:s.leaderId,teamId:s.teamId,position:{...s.goal}}),extraction.sites);
+  const ZONE=br?zonePlan(MAP,input.seed):undefined;
+  const zoneAt=(t:number)=>zoneAtV27(ZONE!,t);
+  // Broadcast moments: short, bold feed lines the director camera can cut to.
+  const lastCall=new Map<string,number>();
+  const callout=(text:string,extra:Partial<MatchEventV2>={})=>{
+    // Pushes happen constantly; only the notable ones reach the broadcast.
+    if(text.startsWith('PUSH')){const k='push:'+(extra.teamId??'');if(now-(lastCall.get(k)??-99)<25||now-(lastCall.get('push')??-99)<10)return;lastCall.set(k,now);lastCall.set('push',now);}
+    emit('callout',text,extra);
+  };
+  const director=createTacticalDirector(input,MAP,agents,items,s=>emit('decision',`${teamNames[s.teamId]} · ${s.plan}: ${s.reason}`,{actor:s.leaderId,teamId:s.teamId,position:{...s.goal}}),extraction.sites,{zone:ZONE,callout});
+  const recentDowns=new Map<string,number[]>();
+  const announced=new Set<string>();
   const getItem=(id:string)=>items.find(i=>i.id===id)!;
   const setGoal=(u:Agent,p:Point)=>{if(!u.destination||distance(u.destination,p)>18||(!u.path.length&&distance(u,p)>12)){u.destination={x:p.x,y:p.y};u.path=route(u,p);}};
   const activeTeams=()=>input.teams.filter(t=>agents.some(a=>a.teamId===t.id&&alive(a)));
   function drop(u:Agent){
     for(const item of items.filter(i=>i.carrier===u.id&&i.state==='carried')){item.state='ground';item.carrier=undefined;item.x=u.x;item.y=u.y;}
     u.items=[];u.objective=undefined;u.pack=undefined;
+  }
+  function noteKnock(k:Agent,victim:Agent){
+    const times=(recentDowns.get(k.id)??[]).filter(t=>now-t<5);times.push(now);recentDowns.set(k.id,times);
+    if(times.length>=2&&!announced.has(`multi:${k.id}:${Math.floor(times[0])}:${times.length}`)){announced.add(`multi:${k.id}:${Math.floor(times[0])}:${times.length}`);
+      callout(`${times.length>=3?'TRIPLE':'DOUBLE'} · ${k.name} drops ${times.length} in ${Math.round(now-times[0])||1}s`,{actor:k.id,teamId:k.teamId,position:{x:victim.x,y:victim.y}});}
+  }
+  // Ring calls for the broadcast: reveal, 20-second warning, standoffs, final ring.
+  function announceRing(z:ReturnType<typeof zoneAt>){
+    const squadsLeft=activeTeams(),players=agents.filter(a=>a.status==='active').length;
+    const key=(t:string)=>{if(announced.has(t))return false;announced.add(t);return true;};
+    const r=ZONE!.rings[z.ring];
+    if(!z.closing&&r.closeStart-now<=20&&r.closeStart>now&&key(`warn:${z.ring}`))callout(`${z.ring>=ZONE!.rings.length-1?'FINAL CLOSE':`RING ${z.ring}`} closes in 20s · ${squadsLeft.length} squads · ${players} players alive`,{position:{x:r.x,y:r.y},amount:r.radius});
+    if(z.ring===ZONE!.rings.length-1&&!z.closing&&key('final-ring'))callout(`FINAL RING · ${squadsLeft.length} squads and ${players} players left in the last circle`,{position:{...z.center},amount:z.radius});
+    if(z.ring>=5&&squadsLeft.length>=3&&now%10===0&&!events.some(e=>e.type==='damage'&&now-e.time<6)&&key(`standoff:${z.ring}`))
+      callout(`STANDOFF · ${squadsLeft.length} squads hold their ground; the ring will decide who moves first`,{position:{...z.center}});
   }
   function eliminate(u:Agent,killerId?:string,reason='eliminated'){
     if(!alive(u))return;
@@ -68,6 +95,12 @@ export function simulate(input:MatchInput, recordFrames=true):MatchRecord {
     emit('kill',k?`${k.name} eliminated ${u.name}`:`${u.name} ${reason}`,{actor:k?.id,target:u.id,teamId:k?.teamId??u.teamId,position:{x:u.x,y:u.y}});
     // A squad without anyone able to revive is eliminated immediately.
     if(!agents.some(a=>a.teamId===u.teamId&&a.status==='active'))for(const other of agents.filter(a=>a.teamId===u.teamId&&a.status==='downed'))eliminate(other,other.downedBy,'was lost with their squad');
+    if(k)noteKnock(k,u);
+    const squad=agents.filter(a=>a.teamId===u.teamId);
+    if(k&&!squad.some(alive)&&!squad.some(a=>a.status==='extracted')&&!announced.has('wipe:'+u.teamId)){
+      announced.add('wipe:'+u.teamId);const left=activeTeams().length;
+      callout(`SQUAD WIPED · ${teamNames[k.teamId]} eliminate ${teamNames[u.teamId]}${br?` · ${left} squads remain`:''}`,{actor:k.id,teamId:k.teamId,position:{x:u.x,y:u.y}});
+    }
   }
   // Shields absorb first; overflow reaches health. Weapon multipliers apply per pool.
   function damage(u:Agent,amount:number,attacker?:Agent,weapon?:ItemState){
@@ -81,33 +114,33 @@ export function simulate(input:MatchInput, recordFrames=true):MatchRecord {
     if(u.hp<=0){
       u.healing=undefined;u.fallback=undefined;
       const support=agents.some(a=>a.teamId===u.teamId&&a.id!==u.id&&a.status==='active');
-      if(attacker&&support){u.status='downed';u.bleedAt=now+18;u.downedBy=attacker.id;u.action='Downed';u.exfilProgress=0;emit('down',`${attacker.name} downed ${u.name}`,{actor:attacker.id,target:u.id,position:{x:u.x,y:u.y}});}
+      if(attacker&&support){u.status='downed';u.bleedAt=now+18;u.downedBy=attacker.id;u.action='Downed';u.exfilProgress=0;emit('down',`${attacker.name} downed ${u.name}`,{actor:attacker.id,target:u.id,position:{x:u.x,y:u.y}});noteKnock(attacker,u);}
       else eliminate(u,attacker?.id,'was caught outside the safe zone');
     }
   }
-  const snapshot=(ring:number)=>{if(recordFrames)frames.push({time:now,ring,squads:director.frames(),exits:br?undefined:extraction.snapshot(),extractionAlerts:br?undefined:director.alerts(now),zone:br?zoneAt(MAP,input.seed,now,duration):undefined,agents:agents.map(a=>({id:a.id,x:a.x,y:a.y,hp:a.hp,shield:a.shield,status:a.status,action:a.action,objective:a.objective,pack:a.pack,progress:a.exfilProgress,destination:a.destination?{...a.destination}:undefined,maxShield:a.maxShield,heals:a.heals?{...a.heals}:undefined,healing:a.healing?.kind,facing:a.facing,vision:visionRange(a),hearing:hearingRange(a),perceivedIds:a.status==='active'?agents.filter(e=>e.teamId!==a.teamId&&e.status==='active'&&perceive(a,e,visible,now)).map(e=>e.id):[]})),items:items.map(i=>({id:i.id,x:i.x,y:i.y,state:i.state,carrier:i.carrier}))});};
+  const snapshot=(ring:number)=>{if(recordFrames)frames.push({time:now,ring,squads:director.frames(),exits:br?undefined:extraction.snapshot(),extractionAlerts:br?undefined:director.alerts(now),zone:br?{...zoneAt(now),rings:ZONE!.rings.map(r=>({x:r.x,y:r.y,radius:r.radius}))}:undefined,agents:agents.map(a=>({id:a.id,x:a.x,y:a.y,hp:a.hp,shield:a.shield,status:a.status,action:a.action,objective:a.objective,pack:a.pack,progress:a.exfilProgress,destination:a.destination?{...a.destination}:undefined,maxShield:a.maxShield,heals:a.heals?{...a.heals}:undefined,healing:a.healing?.kind,facing:a.facing,vision:visionRange(a),hearing:hearingRange(a),perceivedIds:a.status==='active'?agents.filter(e=>e.teamId!==a.teamId&&e.status==='active'&&perceive(a,e,visible,now)).map(e=>e.id):[]})),items:items.map(i=>({id:i.id,x:i.x,y:i.y,state:i.state,carrier:i.carrier}))});};
   emit('zone',`${MAP.name} · ${input.teams.length} squads deployed. ${br?'Battle royale — last squad standing.':'Three seats per exit. Main exits open at 1:10, 1:45 and 2:20. A final central exit opens when all three fill.'}`);
-  if(br){const z=zoneAt(MAP,input.seed,0,duration);emit('zone',`Final zone broadcast to all squads · ${Math.round(z.finalCenter.x)}, ${Math.round(z.finalCenter.y)}`,{position:z.finalCenter});}
-  snapshot(br?zoneAt(MAP,input.seed,0,duration).radius:650);
+  if(br){const z=zoneAt(0);emit('zone',`Ring 1 revealed · closes at 1:00 · squads see only the next ring; Recon beacons reveal the one after`,{position:z.nextCenter,amount:z.nextRadius});}
+  snapshot(br?zoneAt(0).radius:650);
   const shuffled=[...agents].sort((a,b)=>hash(`${input.seed}:${a.id}`)-hash(`${input.seed}:${b.id}`));
   const matchLimit=br?duration+120:duration;
   for(now=STEP;now<=matchLimit;now+=STEP){
-    const zone=br?zoneAt(MAP,input.seed,now,duration):undefined;
+    const zone=br?zoneAt(now):undefined;
     const ring=zone?.radius??650;
-    if(br&&now%45===0)emit('zone',`Zone ${zone!.phase} forecast · next closure in ${Math.max(0,Math.ceil(zone!.closesAt-now))}s · ${activeTeams().length} squads remain`,{amount:zone!.nextRadius,position:zone!.nextCenter});
+    if(br&&zone)announceRing(zone);
     for(const u of agents)if(u.status==='active')updateLook(u,now,STEP);
-    director.update(now,zone);
+    director.update(now,zone?teamZone(zone):undefined);
     for(const u of shuffled){
       if(u.status==='downed'){if(now>=u.bleedAt)eliminate(u,u.downedBy,'bled out');continue;}
       if(u.status!=='active')continue;
-      if(br&&distance(u,zone!.center)>ring){damage(u,now>duration?20:4);if(u.status!=='active')continue;}
+      if(br&&distance(u,zone!.center)>ring){damage(u,zone!.damage*STEP);if(u.status!=='active')continue;}
       const mates=agents.filter(a=>a.teamId===u.teamId&&a.status==='active');
       const order=director.orders.get(u.id);
       // A cracked athlete keeps facing the threat while backing into cover (Halo's
       // move-away-while-facing), then recharges once no opponent has line of sight.
       if(u.fallback&&(now>=u.fallback.until||u.shield>0&&!u.healing||!canHealShield(u)))u.fallback=undefined;
       if(u.fallback){setGoal(u,u.fallback.point);u.action='Shield cracked · falling back to recharge';}
-      else if(order){setGoal(u,order.goal);u.action=order.action;}
+      else if(order){setGoal(u,u.microGoal&&now<(u.microUntil??0)?u.microGoal:order.goal);u.action=order.action;}
       const perceived=agents.filter(a=>a.teamId!==u.teamId&&a.status==='active'&&perceive(u,a,visible,now));
       const enemies=perceived.filter(a=>visible(a,u));
       const target=enemies.find(a=>a.id===order?.focusId)??enemies.sort((a,b)=>distance(a,u)-distance(b,u))[0];
@@ -135,11 +168,15 @@ export function simulate(input:MatchInput, recordFrames=true):MatchRecord {
       if(!u.healing&&target&&inView(u,target,visible)&&canOpenFire(order,u,target,now)){
         if(u.exfilProgress){u.exfilProgress=0;emit('extraction_cancel',`${u.name}'s departure was interrupted`,{actor:u.id,teamId:u.teamId});}
         if(now>=u.fireAt&&now>=(u.reactAt??0)){
-          u.fireAt=now+(u.role==='Assault'?1.2:1.6)+(100-u.aim)/150;
+          // Range sets the tempo: long trades are slow and forgiving, a closed
+          // push is fast and violent. Stationary targets hugging cover are harder to hit.
+          const d=distance(u,target),far=clamp((d-35)/90,0,1);
+          u.fireAt=now+(.55+far*.95)*(1+(100-u.aim)/220)*(u.role==='Assault'?.85:1);
           u.lastShotAt=now;u.lastShotTarget=target.id;
           emit('shot',`${u.name} fires on ${target.name}`,{actor:u.id,target:target.id,teamId:u.teamId,position:{x:u.x,y:u.y}});
-          const chance=clamp(.28+u.aim*.005-distance(u,target)*.001-(target.movement*.001),.15,.85);
-          if(rng()<chance){const weapon=items.find(i=>i.carrier===u.id&&i.item?.category==='weapon');const hit=11+Math.min(weapon?.item?.tier??1,5)*2+(u.role==='Assault'?2:0);damage(target,hit,u,weapon?.item);}
+          const moving=now-(target.lastMovedAt??-100)<=.5,inCover=!moving&&blocked(target,18);
+          const chance=clamp(.8-far*.5+(u.aim-50)*.004-(moving?.05+target.movement*.0008:0)-(inCover?.16:0),.1,.92);
+          if(rng()<chance){const weapon=items.find(i=>i.carrier===u.id&&i.item?.category==='weapon');const hit=Math.round((11+Math.min(weapon?.item?.tier??1,5)*2+(u.role==='Assault'?2:0))*(1.25-far*.35));damage(target,hit,u,weapon?.item);}
         }
         if(u.role!=='Bandage'&&now>=u.abilityAt){
           u.abilityAt=now+25;
@@ -160,10 +197,40 @@ export function simulate(input:MatchInput, recordFrames=true):MatchRecord {
         if(kind&&safe){u.healing={kind,until:now+HEALS[kind].seconds};}
       }
       if(u.healing)u.action=`Using ${HEALS[u.healing.kind].label} · ${Math.max(0,Math.ceil(u.healing.until-now))}s`;
-      if(zone&&distance(u,zone.center)>Math.max(0,zone.radius-100)){setGoal(u,nearest(zone.nextCenter));u.action='Escaping the closing zone';}
+      // Survey beacon: a Recon holds still beside it for three seconds.
+      if(br&&order?.beacon!==undefined&&ZONE&&!enemies.length){
+        const b=ZONE.beacons[order.beacon];
+        if(distance(u,b)<26){u.path=[];u.beaconProgress=(u.beaconProgress??0)+STEP;u.action=`Scanning survey beacon · ${Math.max(0,Math.ceil(3-u.beaconProgress))}s`;
+          if(u.beaconProgress>=3){u.beaconProgress=0;if(director.revealRing(u.teamId,order.beacon,zone!.phase,now))callout(`BEACON · ${u.name} reads the ring for ${teamNames[u.teamId]}: they know where ring ${zone!.phase+1} lands`,{actor:u.id,teamId:u.teamId,position:{x:b.x,y:b.y}});}}
+      }else u.beaconProgress=0;
+      // Fight movement: never stand still in a gunfight. Pushers sprint in on a
+      // strafing line; everyone else peeks from cover, ducks when hurt and hops
+      // to a fresh angle every second or two.
+      const foe=target??lookedAt;
+      if(foe&&order&&!u.fallback&&!u.exfilProgress&&!order.reviveId&&order.beacon===undefined&&(order.fight||now-u.lastHit<3)&&now>=(u.moveAt??0)){
+        if(order.push){
+          u.moveAt=now+.8;
+          const d=Math.max(1,distance(u,foe)),side=(Math.floor(now/1.2)%2?1:-1)*14,close=Math.min(d,28);
+          u.microGoal=nearest({x:foe.x-(foe.x-u.x)/d*close-(foe.y-u.y)/d*side,y:foe.y-(foe.y-u.y)/d*close+(foe.x-u.x)/d*side});
+        }else{
+          u.moveAt=now+1.3+(hash(`${u.id}:${Math.floor(now)}`)%9)/10;
+          const anchor=order.goal,hurt=u.shield<maxShield(u)*.35||now-u.lastHit<1.2&&u.shield<maxShield(u)*.6;
+          const ring=(c:Point,r:number)=>Array.from({length:8},(_,i)=>({x:c.x+Math.cos(i*Math.PI/4)*r,y:c.y+Math.sin(i*Math.PI/4)*r}));
+          const options=[{x:u.x,y:u.y},anchor,...ring(anchor,32),...ring(u,26)].filter(p=>!blocked(p,6)&&distance(p,anchor)<75&&visible(u,p,4));
+          const score=(p:Point,i:number)=>{
+            const los=visible(p,foe),exposed=enemies.filter(e=>visible(e,p)).length,hugging=blocked(p,20)?1:0;
+            const stance=hurt?(los?40:0)+exposed*35-hugging*20:(los?0:60)+Math.max(0,exposed-1)*25-hugging*25;
+            return stance+distance(p,anchor)*.35+(distance(p,u)<6?14:0)+(hash(`${u.id}:${i}:${Math.floor(now/3)}`)%10);
+          };
+          u.microGoal=options.map((p,i)=>({p,c:score(p,i)})).sort((a,b)=>a.c-b.c)[0]?.p;
+        }
+        u.microUntil=now+1.6;
+        if(u.microGoal)setGoal(u,u.microGoal);
+      }
+      if(zone&&(distance(u,zone.center)>zone.radius-12||zone.closing&&distance(u,zone.center)>zone.radius-35&&distance(u,zone.nextCenter)>zone.nextRadius-10)){u.microGoal=undefined;setGoal(u,nearest(zone.nextCenter));u.action='Escaping the closing zone';}
       if(u.path.length&&!visible(u,u.path[0],5))u.path=route(u,u.destination??u.path[0]);
       // Paths are produced by obstacle-aware routing; rendering never invents positions.
-      let remaining=(u.healing?.45:1)*(28+u.movement*.2)*(target?.status==='active'?(u.action.startsWith('Disengage')||u.action.startsWith('Rotate')||u.action.startsWith('Extract')||u.action==='Escaping the closing zone'?.95:.55):1)*STEP;
+      let remaining=(u.healing?.45:1)*(28+u.movement*.2)*(target?.status==='active'?(order?.push?1:u.action.startsWith('Disengage')||u.action.startsWith('Rotate')||u.action.startsWith('Extract')||u.action==='Escaping the closing zone'?.95:.55):1)*STEP;
       const previous={x:u.x,y:u.y};
       while(u.path.length&&remaining>0){const next=u.path[0],d=distance(u,next);if(d<=remaining){u.x=next.x;u.y=next.y;u.path.shift();remaining-=d;}else{u.x+=(next.x-u.x)/d*remaining;u.y+=(next.y-u.y)/d*remaining;remaining=0;}}
       if(u.status!=='active')continue;
@@ -238,6 +305,7 @@ export function simulate(input:MatchInput, recordFrames=true):MatchRecord {
   }
   const ranked=Object.values(teamResults).sort((a,b)=>br?(eliminatedAt[b.teamId]-eliminatedAt[a.teamId]||b.kills-a.kills||b.damageDealt-a.damageDealt||a.teamId.localeCompare(b.teamId)):(b.pointsEarned-a.pointsEarned||b.kills-a.kills||b.damageDealt-a.damageDealt||a.teamId.localeCompare(b.teamId)));
   ranked.forEach((r,i)=>{r.placement=i+1;if(br)r.pointsEarned=r.kills+([12,9,7,5,4][i]??(i<10?2:i<15?1:0));});
+  if(br){const alive=agents.filter(a=>a.teamId===ranked[0].teamId&&a.status==='active').length;callout(`CHAMPIONS · ${ranked[0].teamName}${alive===1?' · a 1-player clutch':` · ${alive} standing`}`,{teamId:ranked[0].teamId});}
   emit('end',`${ranked[0].teamName} ${br?'wins the battle royale':'leads this deployment'} · ${ranked[0].pointsEarned} points`,{teamId:ranked[0].teamId});
   for(const item of items)if(item.state==='ground'||item.state==='carried')item.state='lost';
   snapshot(br?0:650);

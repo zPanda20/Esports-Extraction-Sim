@@ -29,5 +29,5 @@ test('each extraction arena simulates and records its real geometry; royale fore
   const w=newWorld(922),teams=Object.values(w.game.proTeams).slice(0,6);
   for(const arena of EXTRACTION_ARENAS){const input={...setup(w,teams,arena.id),mapId:arena.id};const m=simulate(input,true);assert.equal(m.mapId,arena.id);assert.equal(simulate(m.inputSnapshot,false).checksum,m.checksum);const nav=navigation(arena);assert.ok(m.frames.some(f=>f.agents.some(u=>arena.buildings.some(b=>u.x>b.x+12&&u.x<b.x+b.w-12&&u.y>b.y+12&&u.y<b.y+b.h-12))));for(const f of m.frames)for(const u of f.agents)assert.ok(!nav.blocked(u,0),`${arena.id} ${f.time}`);}
   const m=simulate(setup(w,Object.values(w.game.proTeams).slice(0,20),'royale-map','Battle Royale'),true);
-  assert.equal(m.mapId,ROYALE_ARENA.id);assert.ok(m.frames.every(f=>f.zone));assert.ok(m.events.some(e=>e.text.includes('Final zone broadcast')));assert.ok(m.events.some(e=>e.text.includes('announced zone')));
+  assert.equal(m.mapId,ROYALE_ARENA.id);assert.ok(m.frames.every(f=>f.zone));assert.ok(m.events.some(e=>e.text.startsWith('Ring 1 revealed')));assert.ok(m.frames.every(f=>f.zone!.rings!.length===8),'the broadcast sees the full ring forecast');
 });
