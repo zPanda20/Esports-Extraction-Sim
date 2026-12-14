@@ -58,12 +58,16 @@ test('aggressors prioritize a nearby fight; passive squads fight unobstructed cl
   assert.equal(p.frames()[0].plan,'Engage');assert.equal(canOpenFire({goal:{x:0,y:0},action:'Hold',assignment:'Watch',fight:false},passive.agents[0],passive.agents[3],4),true);
 });
 test('a solo survivor hides from a squad, waits for pursuit to clear, heals, then revives',()=>{
-  const s=scene(2,true),u=s.agents[0];s.agents[1].status=s.agents[2].status='downed';u.hp=20;
+  const s=scene(2,true),u=s.agents[0];s.agents[1].status=s.agents[2].status='downed';u.hp=20;u.heals={cell:1,battery:0,syringe:2,medkit:0};
   s.director.update(0);s.director.update(4);assert.equal(s.director.frames()[0].plan,'Hide');
   const goal=s.director.orders.get(u.id)!.goal;assert.ok(s.agents.slice(3).every(e=>!navigation(s.arena).visible(e,goal)));
   Object.assign(u,goal);s.director.update(8);assert.equal(s.director.frames()[0].plan,'Hide');
   s.director.update(12);assert.equal(s.director.frames()[0].plan,'Recover health');assert.equal(s.director.orders.get(u.id)!.recover,true);
   u.hp=50;s.director.update(16);assert.equal(s.director.frames()[0].plan,'Rescue');assert.ok(s.director.orders.get(u.id)?.reviveId);
+  // Without healing items there is nothing to wait for: no passive regeneration in 2.6.0.
+  const t=scene(2,true),v=t.agents[0];t.agents[1].status=t.agents[2].status='downed';v.hp=20;
+  t.director.update(0);t.director.update(4);Object.assign(v,t.director.orders.get(v.id)!.goal);t.director.update(8);t.director.update(12);
+  assert.notEqual(t.director.frames()[0].plan,'Recover health');
 });
 test('a solo takes a feasible duel or forced fight instead of hiding indefinitely',()=>{
   const duel=scene(2,true);duel.agents[1].status=duel.agents[2].status='dead';duel.agents[4].status=duel.agents[5].status='dead';duel.director.update(0);duel.director.update(4);
@@ -75,7 +79,7 @@ test('new replays record facing and local knowledge, preserve old results, and n
   const fixture=JSON.parse(fs.readFileSync('tests/replay-v230-fixture.json','utf8'));assert.equal(reconstructMatch(fixture,false).checksum,fixture.checksum);
   const input=structuredClone(fixture.inputSnapshot);input.seed=17;
   for(const t of input.teams){t.iglId=t.roster[0];for(const id of t.roster)input.players[id].leadershipStyle='Aggressor';}
-  const m=simulate(input,true);assert.equal(m.engineVersion,'2.5.0');assert.equal(simulate(input,false).checksum,m.checksum);
+  const m=simulate(input,true);assert.equal(m.engineVersion,'2.6.0');assert.equal(simulate(input,false).checksum,m.checksum);
   const nav=navigation(replayArena(m));
   for(const f of m.frames){
     for(const u of f.agents){assert.ok(Number.isFinite(u.facing));for(const id of u.perceivedIds??[]){const e=f.agents.find(a=>a.id===id)!;assert.ok(Math.hypot(u.x-e.x,u.y-e.y)<=u.vision!+.01);}}

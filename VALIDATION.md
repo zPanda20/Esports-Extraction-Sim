@@ -74,3 +74,22 @@ The full **44-test** suite passed. An additional end-to-end final-extraction tes
 The preserved final-extraction fixture fills all nine main seats and all three final seats. The match ends at **191.5 seconds**, exactly on the twelfth departure; surviving stranded players are eliminated at that timestamp, all unsecured items are lost, no later actions occur, and watched/fast checksums match. This is a targeted scenario with cautious callers and reduced aim to exercise the complete extraction lifecycle, not a balance sample. The full suite also covers weekly scheduling, battle royale, offseason, scoring, geometry, and compressed saves. No full-season 2.5.0 run was performed.
 
 The 2.5.0 browser check was stopped by the computer-use tool because it could not determine the active browser URL reliably. No further browser interaction was attempted. The new extraction seat board, regional shading, and revised rules text were built and type-checked, but were not visually verified in the running browser. Fullscreen and the perception overlay were visually verified on 2.4.0 as described above.
+
+## Shields, health and healing — 2.6.0, 14 December 2026
+
+All **51 automated checks** passed, including five new health checks: frozen 2.5.0 replay reconstruction, heal priorities and caps (a cell on a 70-shield athlete stops at 70; tier-5 armour gives 100), no restoration of shield or health anywhere in recorded frames without an item, medic, Sentinel or revive at that moment, crack events, and death-box supplies. TypeScript check passed. The preserved final-extraction fixture still validates the 2.5.0 engine; the 2.6.0 lifecycle check uses the same input with seed 7, because with the new rules the original seed ends in a four-squad standoff at the last open exit.
+
+Same-input comparison, 60 exhibition matches from three generated leagues, saved to disk so both engines ran identical rosters (world generation is not seeded, so cross-run comparisons are otherwise unreliable):
+
+| | 2.5.0 | 2.6.0 |
+|---|---:|---:|
+| Matches that filled all 12 seats | 14 | 22 |
+| Matches that hit the 6:00 deadline | 43 | 36 |
+| Extractions per match | 9.1 | 9.8 |
+| Players stranded per match | 5.0 | 4.2 |
+| Kills per match | 3.9 | 4.1 |
+| Share of points from kills | 10% | 10% |
+| Shield cracks per match | — | 11.4 |
+| Heal uses per match | — | 33.9 |
+
+Removing regeneration changed the survival economy but not combat's weight in scoring: heals replace regeneration, and time-to-down and fight frequency are unchanged. Typed weapons, abilities and fight-selection changes are expected to carry that. Not verified in a browser.
