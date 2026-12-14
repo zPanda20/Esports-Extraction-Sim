@@ -1,0 +1,82 @@
+[
+  {
+    "season": 1,
+    "champion": "Misfits Gaming",
+    "archivedMatches": 776,
+    "players": 512,
+    "elapsedSeconds": 43,
+    "jsonBytes": 21079796
+  },
+  {
+    "season": 2,
+    "champion": "Karmine Corp",
+    "archivedMatches": 1556,
+    "players": 512,
+    "elapsedSeconds": 103,
+    "jsonBytes": 41803896
+  },
+  {
+    "season": 3,
+    "champion": "Furia",
+    "archivedMatches": 2336,
+    "players": 512,
+    "elapsedSeconds": 171,
+    "jsonBytes": 62398513
+  },
+  {
+    "season": 4,
+    "champion": "Virtus.Pro",
+    "archivedMatches": 3116,
+    "players": 520,
+    "elapsedSeconds": 247,
+    "jsonBytes": 82862155
+  },
+  {
+    "season": 5,
+    "champion": "NAVI",
+    "archivedMatches": 3894,
+    "players": 539,
+    "elapsedSeconds": 325,
+    "jsonBytes": 103067774
+  },
+  {
+    "season": 6,
+    "champion": "Rex Regum Qeon",
+    "archivedMatches": 4676,
+    "players": 555,
+    "elapsedSeconds": 415,
+    "jsonBytes": 123571405
+  },
+  {
+    "season": 7,
+    "champion": "Metizport",
+    "archivedMatches": 5458,
+    "players": 584,
+    "elapsedSeconds": 486,
+    "jsonBytes": 144130107
+  },
+  {
+    "season": 8,
+    "champion": "Sentinels",
+    "archivedMatches": 6241,
+    "players": 624,
+    "elapsedSeconds": 581,
+    "jsonBytes": 164833016
+  },
+  {
+    "season": 9,
+    "champion": "Virtus.Pro",
+    "archivedMatches": 7022,
+    "players": 651,
+    "elapsedSeconds": 659,
+    "jsonBytes": 185540585
+  },
+  {
+    "season": 10,
+    "champion": "Trace Esports",
+    "archivedMatches": 7804,
+    "players": 695,
+    "elapsedSeconds": 736,
+    "jsonBytes": 206450220
+  }
+]

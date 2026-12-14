@@ -1,0 +1,86 @@
+[
+  {
+    "role": "assault",
+    "sourceUnchanged": true,
+    "embedded": true,
+    "foregroundPixels": 407160,
+    "bounds": [
+      17,
+      276,
+      1205,
+      1045
+    ],
+    "backgroundEdgePixels": 0,
+    "sha256": "94859c4a5467c28f422f63d88934547806b285bb23c0993d4f4d68a2ddee5c12"
+  },
+  {
+    "role": "recon",
+    "sourceUnchanged": true,
+    "embedded": true,
+    "foregroundPixels": 276319,
+    "bounds": [
+      234,
+      263,
+      1294,
+      796
+    ],
+    "backgroundEdgePixels": 0,
+    "sha256": "8b184a856b5d64bd99f398a3b17cd1dbc9747bd63949ca5725659172ec1495bf"
+  },
+  {
+    "role": "assassin",
+    "sourceUnchanged": true,
+    "embedded": true,
+    "foregroundPixels": 108643,
+    "bounds": [
+      510,
+      56,
+      1123,
+      989
+    ],
+    "backgroundEdgePixels": 0,
+    "sha256": "4532fc3178ec42ea7b6bd37b412548c771ffab5489d2f55d73740712b2e5cd42"
+  },
+  {
+    "role": "bandage",
+    "sourceUnchanged": true,
+    "embedded": true,
+    "foregroundPixels": 422067,
+    "bounds": [
+      314,
+      72,
+      1220,
+      951
+    ],
+    "backgroundEdgePixels": 0,
+    "sha256": "34411a021d2d8bf9e22440f8ddbd49b4159cc404a3ca388dcd88991e3718ebd7"
+  },
+  {
+    "role": "glitch",
+    "sourceUnchanged": true,
+    "embedded": true,
+    "foregroundPixels": 205777,
+    "bounds": [
+      488,
+      83,
+      1140,
+      975
+    ],
+    "backgroundEdgePixels": 0,
+    "sha256": "e71e0e775915f3ed90ce17f27d784253d7ecfacaf4e0b0d4838626e0ca3b6162"
+  },
+  {
+    "role": "sentinel",
+    "sourceUnchanged": true,
+    "embedded": true,
+    "foregroundPixels": 401718,
+    "bounds": [
+      354,
+      154,
+      1181,
+      957
+    ],
+    "backgroundEdgePixels": 0,
+    "sha256": "f4309dc35f30f14fd0d5d8b6f03daa449af6a09cb10d8b01b195ebbfb65cafa8"
+  }
+]

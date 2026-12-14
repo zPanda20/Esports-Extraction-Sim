@@ -1,0 +1,32 @@
+# Installed packages and generated builds
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+/Play Extraction.html
+
+# Local simulations, archives, and exported leagues
+/work/
+/saves/
+*.checkpoint.gz
+*.checkpoint.gz.tmp
+extraction-league-season-*.json
+*.save
+*.zip
+/season-check-results.json
+/tactics-check-results.json
+
+# Local configuration and tooling
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

@@ -1,0 +1,1268 @@
+{
+  "id": "tactics-sample",
+  "mapId": "meridian-v2",
+  "seed": 3382017588,
+  "season": 1,
+  "split": 1,
+  "week": 1,
+  "mode": "Extraction",
+  "competition": "regular",
+  "extractionRule": "open",
+  "teams": [
+    {
+      "id": "team_pro_0",
+      "name": "Team Liquid",
+      "circuit": "pro",
+      "roster": [
+        "player_pro_1",
+        "player_pro_2",
+        "player_pro_3"
+      ],
+      "benched": [],
+      "inventoryVault": [
+        {
+          "id": "gear_wpn_team_pro_0_1",
+          "name": "M-4 Kinetic Rifle (Scrap)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 5
+        },
+        {
+          "id": "gear_wpn_team_pro_0_2",
+          "name": "Pulse Submachine Gun (Old)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 4
+        },
+        {
+          "id": "gear_arm_team_pro_0_1",
+          "name": "Soldier Shield V1",
+          "tier": 1,
+          "category": "armor",
+          "modifier": 4
+        },
+        {
+          "id": "gear_bpk_team_pro_0_1",
+          "name": "Canvas Sling Pack",
+          "tier": 1,
+          "category": "backpack",
+          "modifier": 3
+        },
+        {
+          "id": "gear_cns_team_pro_0_1",
+          "name": "Scrap Medical Kit",
+          "tier": 1,
+          "category": "consumable",
+          "modifier": 3
+        }
+      ],
+      "finances": {
+        "balance": 268329,
+        "sponsors": [
+          {
+            "id": "spon_grid",
+            "name": "The GRID Apparel",
+            "tier": 3,
+            "payoutPerSplit": 70000,
+            "bonusCondition": "Execute 1 Call-up Transfer",
+            "prestigeRequirement": 0
+          }
+        ],
+        "kitDeal": {
+          "id": "kit_puma_helix",
+          "brandName": "Puma-Helix Labs",
+          "payoutPerSeason": 160000,
+          "gearBonusMultiplier": 1.03
+        }
+      },
+      "seasonalPoints": 0,
+      "prestige": 22,
+      "teamChemistry": 71,
+      "previousRoster": [
+        "player_pro_1",
+        "player_pro_2",
+        "player_pro_3"
+      ],
+      "abbreviation": "TL",
+      "country": "USA",
+      "logoUrl": "/logos/tl.png",
+      "juniorTeamId": "team_jun_11",
+      "prestigeContributions": []
+    },
+    {
+      "id": "team_pro_1",
+      "name": "FaZe Clan",
+      "circuit": "pro",
+      "roster": [
+        "player_pro_4",
+        "player_pro_5",
+        "player_pro_6"
+      ],
+      "benched": [],
+      "inventoryVault": [
+        {
+          "id": "gear_wpn_team_pro_1_1",
+          "name": "M-4 Kinetic Rifle (Scrap)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 5
+        },
+        {
+          "id": "gear_wpn_team_pro_1_2",
+          "name": "Pulse Submachine Gun (Old)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 4
+        },
+        {
+          "id": "gear_arm_team_pro_1_1",
+          "name": "Soldier Shield V1",
+          "tier": 1,
+          "category": "armor",
+          "modifier": 4
+        },
+        {
+          "id": "gear_bpk_team_pro_1_1",
+          "name": "Canvas Sling Pack",
+          "tier": 1,
+          "category": "backpack",
+          "modifier": 3
+        },
+        {
+          "id": "gear_cns_team_pro_1_1",
+          "name": "Scrap Medical Kit",
+          "tier": 1,
+          "category": "consumable",
+          "modifier": 3
+        }
+      ],
+      "finances": {
+        "balance": 222817,
+        "sponsors": [
+          {
+            "id": "spon_grid",
+            "name": "The GRID Apparel",
+            "tier": 3,
+            "payoutPerSplit": 70000,
+            "bonusCondition": "Execute 1 Call-up Transfer",
+            "prestigeRequirement": 0
+          }
+        ],
+        "kitDeal": {
+          "id": "kit_reebok_pulse",
+          "brandName": "Reebok Pulse Systems",
+          "payoutPerSeason": 135000,
+          "gearBonusMultiplier": 1.02
+        }
+      },
+      "seasonalPoints": 0,
+      "prestige": 24,
+      "teamChemistry": 77,
+      "previousRoster": [
+        "player_pro_4",
+        "player_pro_5",
+        "player_pro_6"
+      ],
+      "abbreviation": "FaZe",
+      "country": "USA",
+      "logoUrl": "/logos/faze.png",
+      "juniorTeamId": "team_jun_1",
+      "prestigeContributions": []
+    },
+    {
+      "id": "team_pro_2",
+      "name": "Vitality",
+      "circuit": "pro",
+      "roster": [
+        "player_pro_7",
+        "player_pro_8",
+        "player_pro_9"
+      ],
+      "benched": [],
+      "inventoryVault": [
+        {
+          "id": "gear_wpn_team_pro_2_1",
+          "name": "M-4 Kinetic Rifle (Scrap)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 5
+        },
+        {
+          "id": "gear_wpn_team_pro_2_2",
+          "name": "Pulse Submachine Gun (Old)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 4
+        },
+        {
+          "id": "gear_arm_team_pro_2_1",
+          "name": "Soldier Shield V1",
+          "tier": 1,
+          "category": "armor",
+          "modifier": 4
+        },
+        {
+          "id": "gear_bpk_team_pro_2_1",
+          "name": "Canvas Sling Pack",
+          "tier": 1,
+          "category": "backpack",
+          "modifier": 3
+        },
+        {
+          "id": "gear_cns_team_pro_2_1",
+          "name": "Scrap Medical Kit",
+          "tier": 1,
+          "category": "consumable",
+          "modifier": 3
+        }
+      ],
+      "finances": {
+        "balance": 318693,
+        "sponsors": [
+          {
+            "id": "spon_grid",
+            "name": "The GRID Apparel",
+            "tier": 3,
+            "payoutPerSplit": 70000,
+            "bonusCondition": "Execute 1 Call-up Transfer",
+            "prestigeRequirement": 0
+          }
+        ],
+        "kitDeal": {
+          "id": "kit_puma_helix",
+          "brandName": "Puma-Helix Labs",
+          "payoutPerSeason": 160000,
+          "gearBonusMultiplier": 1.03
+        }
+      },
+      "seasonalPoints": 0,
+      "prestige": 16,
+      "teamChemistry": 67,
+      "previousRoster": [
+        "player_pro_7",
+        "player_pro_8",
+        "player_pro_9"
+      ],
+      "abbreviation": "VIT",
+      "country": "France",
+      "logoUrl": "/logos/vit.png",
+      "juniorTeamId": "team_jun_45",
+      "prestigeContributions": []
+    },
+    {
+      "id": "team_pro_3",
+      "name": "Spirit",
+      "circuit": "pro",
+      "roster": [
+        "player_pro_10",
+        "player_pro_11",
+        "player_pro_12"
+      ],
+      "benched": [],
+      "inventoryVault": [
+        {
+          "id": "gear_wpn_team_pro_3_1",
+          "name": "M-4 Kinetic Rifle (Scrap)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 5
+        },
+        {
+          "id": "gear_wpn_team_pro_3_2",
+          "name": "Pulse Submachine Gun (Old)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 4
+        },
+        {
+          "id": "gear_arm_team_pro_3_1",
+          "name": "Soldier Shield V1",
+          "tier": 1,
+          "category": "armor",
+          "modifier": 4
+        },
+        {
+          "id": "gear_bpk_team_pro_3_1",
+          "name": "Canvas Sling Pack",
+          "tier": 1,
+          "category": "backpack",
+          "modifier": 3
+        },
+        {
+          "id": "gear_cns_team_pro_3_1",
+          "name": "Scrap Medical Kit",
+          "tier": 1,
+          "category": "consumable",
+          "modifier": 3
+        }
+      ],
+      "finances": {
+        "balance": 327918,
+        "sponsors": [
+          {
+            "id": "spon_grid",
+            "name": "The GRID Apparel",
+            "tier": 3,
+            "payoutPerSplit": 70000,
+            "bonusCondition": "Execute 1 Call-up Transfer",
+            "prestigeRequirement": 0
+          }
+        ],
+        "kitDeal": {
+          "id": "kit_nikeos",
+          "brandName": "Nike-OS Grid",
+          "payoutPerSeason": 190000,
+          "gearBonusMultiplier": 1.05
+        }
+      },
+      "seasonalPoints": 0,
+      "prestige": 20,
+      "teamChemistry": 76,
+      "previousRoster": [
+        "player_pro_10",
+        "player_pro_11",
+        "player_pro_12"
+      ],
+      "abbreviation": "SPIR",
+      "country": "Russia",
+      "logoUrl": "/logos/spir.png",
+      "juniorTeamId": "team_jun_15",
+      "prestigeContributions": []
+    },
+    {
+      "id": "team_pro_4",
+      "name": "Legacy",
+      "circuit": "pro",
+      "roster": [
+        "player_pro_13",
+        "player_pro_14",
+        "player_pro_15"
+      ],
+      "benched": [],
+      "inventoryVault": [
+        {
+          "id": "gear_wpn_team_pro_4_1",
+          "name": "M-4 Kinetic Rifle (Scrap)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 5
+        },
+        {
+          "id": "gear_wpn_team_pro_4_2",
+          "name": "Pulse Submachine Gun (Old)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 4
+        },
+        {
+          "id": "gear_arm_team_pro_4_1",
+          "name": "Soldier Shield V1",
+          "tier": 1,
+          "category": "armor",
+          "modifier": 4
+        },
+        {
+          "id": "gear_bpk_team_pro_4_1",
+          "name": "Canvas Sling Pack",
+          "tier": 1,
+          "category": "backpack",
+          "modifier": 3
+        },
+        {
+          "id": "gear_cns_team_pro_4_1",
+          "name": "Scrap Medical Kit",
+          "tier": 1,
+          "category": "consumable",
+          "modifier": 3
+        }
+      ],
+      "finances": {
+        "balance": 337687,
+        "sponsors": [
+          {
+            "id": "spon_grid",
+            "name": "The GRID Apparel",
+            "tier": 3,
+            "payoutPerSplit": 70000,
+            "bonusCondition": "Execute 1 Call-up Transfer",
+            "prestigeRequirement": 0
+          }
+        ],
+        "kitDeal": {
+          "id": "kit_under_sync",
+          "brandName": "UA Reactive",
+          "payoutPerSeason": 150000,
+          "gearBonusMultiplier": 1.025
+        }
+      },
+      "seasonalPoints": 0,
+      "prestige": 18,
+      "teamChemistry": 72,
+      "previousRoster": [
+        "player_pro_13",
+        "player_pro_14",
+        "player_pro_15"
+      ],
+      "abbreviation": "LEG",
+      "country": "Brazil",
+      "logoUrl": "/logos/leg.png",
+      "prestigeContributions": []
+    },
+    {
+      "id": "team_pro_5",
+      "name": "Tyloo",
+      "circuit": "pro",
+      "roster": [
+        "player_pro_16",
+        "player_pro_17",
+        "player_pro_18"
+      ],
+      "benched": [],
+      "inventoryVault": [
+        {
+          "id": "gear_wpn_team_pro_5_1",
+          "name": "M-4 Kinetic Rifle (Scrap)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 5
+        },
+        {
+          "id": "gear_wpn_team_pro_5_2",
+          "name": "Pulse Submachine Gun (Old)",
+          "tier": 1,
+          "category": "weapon",
+          "modifier": 4
+        },
+        {
+          "id": "gear_arm_team_pro_5_1",
+          "name": "Soldier Shield V1",
+          "tier": 1,
+          "category": "armor",
+          "modifier": 4
+        },
+        {
+          "id": "gear_bpk_team_pro_5_1",
+          "name": "Canvas Sling Pack",
+          "tier": 1,
+          "category": "backpack",
+          "modifier": 3
+        },
+        {
+          "id": "gear_cns_team_pro_5_1",
+          "name": "Scrap Medical Kit",
+          "tier": 1,
+          "category": "consumable",
+          "modifier": 3
+        }
+      ],
+      "finances": {
+        "balance": 290371,
+        "sponsors": [
+          {
+            "id": "spon_grid",
+            "name": "The GRID Apparel",
+            "tier": 3,
+            "payoutPerSplit": 70000,
+            "bonusCondition": "Execute 1 Call-up Transfer",
+            "prestigeRequirement": 0
+          }
+        ],
+        "kitDeal": {
+          "id": "kit_nikeos",
+          "brandName": "Nike-OS Grid",
+          "payoutPerSeason": 190000,
+          "gearBonusMultiplier": 1.05
+        }
+      },
+      "seasonalPoints": 0,
+      "prestige": 19,
+      "teamChemistry": 69,
+      "previousRoster": [
+        "player_pro_16",
+        "player_pro_17",
+        "player_pro_18"
+      ],
+      "abbreviation": "TYL",
+      "country": "China",
+      "logoUrl": "/logos/tyl.png",
+      "juniorTeamId": "team_jun_52",
+      "prestigeContributions": []
+    }
+  ],
+  "players": {
+    "player_pro_1": {
+      "id": "player_pro_1",
+      "name": "Cliky",
+      "age": 20,
+      "aim": 81,
+      "movement": 88,
+      "decision_making": 56,
+      "teamwork": 64,
+      "aggression": 0.22,
+      "activeClass": "Glitch",
+      "specializedClasses": [
+        "Recon",
+        "Assault"
+      ],
+      "personality": "Aggressive",
+      "marketPersonality": "Standard",
+      "preferredTactic": "Aggressive",
+      "contract": {
+        "value": 127014,
+        "duration": 2,
+        "parentTeamId": "team_pro_0"
+      },
+      "circuit": "pro",
+      "potential": 63,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_2": {
+      "id": "player_pro_2",
+      "name": "Zywr",
+      "age": 25,
+      "aim": 86,
+      "movement": 61,
+      "decision_making": 62,
+      "teamwork": 65,
+      "aggression": 0.74,
+      "activeClass": "Recon",
+      "specializedClasses": [
+        "Assault",
+        "Assassin"
+      ],
+      "personality": "Risky",
+      "marketPersonality": "Ring Chaser",
+      "preferredTactic": "Tactical",
+      "contract": {
+        "value": 116854,
+        "duration": 1,
+        "parentTeamId": "team_pro_0"
+      },
+      "circuit": "pro",
+      "potential": 85,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_3": {
+      "id": "player_pro_3",
+      "name": "3l1sh4 Ace",
+      "age": 28,
+      "aim": 58,
+      "movement": 72,
+      "decision_making": 68,
+      "teamwork": 69,
+      "aggression": 0.68,
+      "activeClass": "Assault",
+      "specializedClasses": [
+        "Assassin",
+        "Sentinel"
+      ],
+      "personality": "Aggressive",
+      "marketPersonality": "Mercenary",
+      "preferredTactic": "Defensive",
+      "contract": {
+        "value": 100002,
+        "duration": 1,
+        "parentTeamId": "team_pro_0"
+      },
+      "circuit": "pro",
+      "potential": 45,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_4": {
+      "id": "player_pro_4",
+      "name": "Sn4xs3 fall",
+      "age": 17,
+      "aim": 71,
+      "movement": 61,
+      "decision_making": 77,
+      "teamwork": 81,
+      "aggression": 0.67,
+      "activeClass": "Assassin",
+      "specializedClasses": [
+        "Recon",
+        "Glitch"
+      ],
+      "personality": "Calm",
+      "marketPersonality": "Loyal",
+      "preferredTactic": "Defensive",
+      "contract": {
+        "value": 133682,
+        "duration": 2,
+        "parentTeamId": "team_pro_1"
+      },
+      "circuit": "pro",
+      "potential": 73,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_5": {
+      "id": "player_pro_5",
+      "name": "Fribrt Bot",
+      "age": 24,
+      "aim": 67,
+      "movement": 51,
+      "decision_making": 88,
+      "teamwork": 88,
+      "aggression": 0.69,
+      "activeClass": "Recon",
+      "specializedClasses": [
+        "Glitch",
+        "Sentinel"
+      ],
+      "personality": "Calculated",
+      "marketPersonality": "Standard",
+      "preferredTactic": "Defensive",
+      "contract": {
+        "value": 110869,
+        "duration": 1,
+        "parentTeamId": "team_pro_1"
+      },
+      "circuit": "pro",
+      "potential": 69,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_6": {
+      "id": "player_pro_6",
+      "name": "Drop3y",
+      "age": 21,
+      "aim": 78,
+      "movement": 61,
+      "decision_making": 89,
+      "teamwork": 68,
+      "aggression": 0.69,
+      "activeClass": "Glitch",
+      "specializedClasses": [
+        "Sentinel",
+        "Assault"
+      ],
+      "personality": "Risky",
+      "marketPersonality": "Ring Chaser",
+      "preferredTactic": "Tactical",
+      "contract": {
+        "value": 89335,
+        "duration": 3,
+        "parentTeamId": "team_pro_1"
+      },
+      "circuit": "pro",
+      "potential": 40,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_7": {
+      "id": "player_pro_7",
+      "name": "Foreis",
+      "age": 26,
+      "aim": 76,
+      "movement": 72,
+      "decision_making": 50,
+      "teamwork": 70,
+      "aggression": 0.75,
+      "activeClass": "Glitch",
+      "specializedClasses": [
+        "Assault",
+        "Recon"
+      ],
+      "personality": "Calm",
+      "marketPersonality": "Loyal",
+      "preferredTactic": "Tactical",
+      "contract": {
+        "value": 57092,
+        "duration": 3,
+        "parentTeamId": "team_pro_2"
+      },
+      "circuit": "pro",
+      "potential": 55,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_8": {
+      "id": "player_pro_8",
+      "name": "Alekssh",
+      "age": 19,
+      "aim": 50,
+      "movement": 59,
+      "decision_making": 60,
+      "teamwork": 60,
+      "aggression": 0.37,
+      "activeClass": "Assault",
+      "specializedClasses": [
+        "Recon",
+        "Assassin"
+      ],
+      "personality": "Aggressive",
+      "marketPersonality": "Loyal",
+      "preferredTactic": "Defensive",
+      "contract": {
+        "value": 148995,
+        "duration": 2,
+        "parentTeamId": "team_pro_2"
+      },
+      "circuit": "pro",
+      "potential": 90,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_9": {
+      "id": "player_pro_9",
+      "name": "Farl2 Low",
+      "age": 26,
+      "aim": 62,
+      "movement": 57,
+      "decision_making": 72,
+      "teamwork": 70,
+      "aggression": 0.26,
+      "activeClass": "Recon",
+      "specializedClasses": [
+        "Assassin",
+        "Sentinel"
+      ],
+      "personality": "Calm",
+      "marketPersonality": "Loyal",
+      "preferredTactic": "Tactical",
+      "contract": {
+        "value": 52057,
+        "duration": 1,
+        "parentTeamId": "team_pro_2"
+      },
+      "circuit": "pro",
+      "potential": 70,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_10": {
+      "id": "player_pro_10",
+      "name": "Xert7 99",
+      "age": 20,
+      "aim": 56,
+      "movement": 71,
+      "decision_making": 63,
+      "teamwork": 67,
+      "aggression": 0.14,
+      "activeClass": "Assassin",
+      "specializedClasses": [
+        "Recon",
+        "Sentinel"
+      ],
+      "personality": "Calm",
+      "marketPersonality": "Standard",
+      "preferredTactic": "Balanced",
+      "contract": {
+        "value": 52398,
+        "duration": 3,
+        "parentTeamId": "team_pro_3"
+      },
+      "circuit": "pro",
+      "potential": 52,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_11": {
+      "id": "player_pro_11",
+      "name": "Krimbq",
+      "age": 19,
+      "aim": 52,
+      "movement": 81,
+      "decision_making": 84,
+      "teamwork": 80,
+      "aggression": 0.34,
+      "activeClass": "Recon",
+      "specializedClasses": [
+        "Sentinel",
+        "Bandage"
+      ],
+      "personality": "Calculated",
+      "marketPersonality": "Ring Chaser",
+      "preferredTactic": "Balanced",
+      "contract": {
+        "value": 93998,
+        "duration": 2,
+        "parentTeamId": "team_pro_3"
+      },
+      "circuit": "pro",
+      "potential": 49,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_12": {
+      "id": "player_pro_12",
+      "name": "K33v0r",
+      "age": 25,
+      "aim": 72,
+      "movement": 63,
+      "decision_making": 51,
+      "teamwork": 67,
+      "aggression": 0.82,
+      "activeClass": "Sentinel",
+      "specializedClasses": [
+        "Bandage",
+        "Assault"
+      ],
+      "personality": "Aggressive",
+      "marketPersonality": "Mercenary",
+      "preferredTactic": "Balanced",
+      "contract": {
+        "value": 51335,
+        "duration": 1,
+        "parentTeamId": "team_pro_3"
+      },
+      "circuit": "pro",
+      "potential": 79,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_13": {
+      "id": "player_pro_13",
+      "name": "C0rt3xt0r",
+      "age": 18,
+      "aim": 78,
+      "movement": 73,
+      "decision_making": 83,
+      "teamwork": 70,
+      "aggression": 0.6,
+      "activeClass": "Glitch",
+      "specializedClasses": [
+        "Assault",
+        "Sentinel"
+      ],
+      "personality": "Calm",
+      "marketPersonality": "Mercenary",
+      "preferredTactic": "Aggressive",
+      "contract": {
+        "value": 47717,
+        "duration": 3,
+        "parentTeamId": "team_pro_4"
+      },
+      "circuit": "pro",
+      "potential": 54,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_14": {
+      "id": "player_pro_14",
+      "name": "Fangex",
+      "age": 19,
+      "aim": 62,
+      "movement": 81,
+      "decision_making": 71,
+      "teamwork": 84,
+      "aggression": 0.66,
+      "activeClass": "Assault",
+      "specializedClasses": [
+        "Sentinel",
+        "Bandage"
+      ],
+      "personality": "Calculated",
+      "marketPersonality": "Loyal",
+      "preferredTactic": "Balanced",
+      "contract": {
+        "value": 42419,
+        "duration": 2,
+        "parentTeamId": "team_pro_4"
+      },
+      "circuit": "pro",
+      "potential": 44,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_15": {
+      "id": "player_pro_15",
+      "name": "Hazarduc Cold",
+      "age": 19,
+      "aim": 73,
+      "movement": 82,
+      "decision_making": 89,
+      "teamwork": 69,
+      "aggression": 0.38,
+      "activeClass": "Sentinel",
+      "specializedClasses": [
+        "Bandage",
+        "Recon"
+      ],
+      "personality": "Aggressive",
+      "marketPersonality": "Loyal",
+      "preferredTactic": "Aggressive",
+      "contract": {
+        "value": 119433,
+        "duration": 3,
+        "parentTeamId": "team_pro_4"
+      },
+      "circuit": "pro",
+      "potential": 79,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_16": {
+      "id": "player_pro_16",
+      "name": "Mindul Grid",
+      "age": 20,
+      "aim": 80,
+      "movement": 71,
+      "decision_making": 79,
+      "teamwork": 52,
+      "aggression": 0.56,
+      "activeClass": "Bandage",
+      "specializedClasses": [
+        "Glitch",
+        "Assassin"
+      ],
+      "personality": "Calm",
+      "marketPersonality": "Mercenary",
+      "preferredTactic": "Aggressive",
+      "contract": {
+        "value": 110269,
+        "duration": 2,
+        "parentTeamId": "team_pro_5"
+      },
+      "circuit": "pro",
+      "potential": 50,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_17": {
+      "id": "player_pro_17",
+      "name": "Psychoun",
+      "age": 17,
+      "aim": 68,
+      "movement": 81,
+      "decision_making": 57,
+      "teamwork": 67,
+      "aggression": 0.21,
+      "activeClass": "Glitch",
+      "specializedClasses": [
+        "Assassin",
+        "Assault"
+      ],
+      "personality": "Calm",
+      "marketPersonality": "Ring Chaser",
+      "preferredTactic": "Defensive",
+      "contract": {
+        "value": 147472,
+        "duration": 1,
+        "parentTeamId": "team_pro_5"
+      },
+      "circuit": "pro",
+      "potential": 57,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    },
+    "player_pro_18": {
+      "id": "player_pro_18",
+      "name": "Scrapus",
+      "age": 17,
+      "aim": 65,
+      "movement": 64,
+      "decision_making": 85,
+      "teamwork": 63,
+      "aggression": 0.88,
+      "activeClass": "Assassin",
+      "specializedClasses": [
+        "Assault",
+        "Recon"
+      ],
+      "personality": "Aggressive",
+      "marketPersonality": "Standard",
+      "preferredTactic": "Aggressive",
+      "contract": {
+        "value": 72225,
+        "duration": 3,
+        "parentTeamId": "team_pro_5"
+      },
+      "circuit": "pro",
+      "potential": 49,
+      "history": {
+        "seasonal": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        },
+        "career": {
+          "kills": 0,
+          "damage": 0,
+          "deaths": 0,
+          "extractions": 0
+        }
+      },
+      "seasonHistory": [],
+      "trophies": [],
+      "nemesisStats": {},
+      "unlockedMilestones": []
+    }
+  }
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Preserve the supplied artwork byte for byte, including SVG files.
+assets/team-logos/** -text
+assets/role-icons/** -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary

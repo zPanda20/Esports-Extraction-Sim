@@ -1,0 +1,705 @@
+[
+  {
+    "style": "Aggressor",
+    "kills": 40,
+    "extractions": 68,
+    "objectives": 11,
+    "sample": [
+      {
+        "seed": 1,
+        "kills": 8,
+        "extractions": 10,
+        "objectives": 1,
+        "duration": 205.5,
+        "plans": {
+          "Loot": 229,
+          "Engage": 663,
+          "Disengage": 529,
+          "Hold": 111,
+          "Recover": 111,
+          "Rescue": 48,
+          "Set up": 6,
+          "Extract": 177,
+          "Extracted": 411,
+          "Eliminated": 193
+        }
+      },
+      {
+        "seed": 2,
+        "kills": 7,
+        "extractions": 11,
+        "objectives": 2,
+        "duration": 282.5,
+        "plans": {
+          "Loot": 229,
+          "Engage": 935,
+          "Disengage": 961,
+          "Hold": 111,
+          "Recover": 178,
+          "Rescue": 51,
+          "Extract": 224,
+          "Extracted": 499,
+          "Ambush": 5,
+          "Eliminated": 209
+        }
+      },
+      {
+        "seed": 3,
+        "kills": 5,
+        "extractions": 13,
+        "objectives": 2,
+        "duration": 245.5,
+        "plans": {
+          "Loot": 227,
+          "Engage": 880,
+          "Hold": 168,
+          "Disengage": 585,
+          "Recover": 188,
+          "Rescue": 110,
+          "Extract": 279,
+          "Extracted": 507,
+          "Set up": 14
+        }
+      },
+      {
+        "seed": 4,
+        "kills": 6,
+        "extractions": 12,
+        "objectives": 2,
+        "duration": 327,
+        "plans": {
+          "Loot": 280,
+          "Engage": 671,
+          "Hold": 93,
+          "Disengage": 690,
+          "Recover": 264,
+          "Rescue": 7,
+          "Extract": 251,
+          "Extracted": 1095,
+          "Eliminated": 585
+        }
+      },
+      {
+        "seed": 5,
+        "kills": 3,
+        "extractions": 15,
+        "objectives": 2,
+        "duration": 257,
+        "plans": {
+          "Loot": 254,
+          "Engage": 589,
+          "Disengage": 642,
+          "Recover": 221,
+          "Hold": 135,
+          "Extract": 333,
+          "Rescue": 74,
+          "Extracted": 783,
+          "Ambush": 15,
+          "Set up": 50
+        }
+      },
+      {
+        "seed": 6,
+        "kills": 11,
+        "extractions": 7,
+        "objectives": 2,
+        "duration": 273.5,
+        "plans": {
+          "Loot": 182,
+          "Engage": 951,
+          "Hold": 146,
+          "Disengage": 797,
+          "Recover": 236,
+          "Rescue": 25,
+          "Set up": 10,
+          "Extract": 203,
+          "Eliminated": 555,
+          "Extracted": 189
+        }
+      }
+    ]
+  },
+  {
+    "style": "Controller",
+    "kills": 11,
+    "extractions": 86,
+    "objectives": 11,
+    "sample": [
+      {
+        "seed": 1,
+        "kills": 5,
+        "extractions": 13,
+        "objectives": 2,
+        "duration": 310,
+        "plans": {
+          "Loot": 202,
+          "Set up": 504,
+          "Disengage": 638,
+          "Ambush": 265,
+          "Recover": 205,
+          "Engage": 368,
+          "Regroup": 13,
+          "Extract": 370,
+          "Extracted": 1081,
+          "Rescue": 42,
+          "Eliminated": 44
+        }
+      },
+      {
+        "seed": 2,
+        "kills": 1,
+        "extractions": 12,
+        "objectives": 2,
+        "duration": 360,
+        "plans": {
+          "Loot": 281,
+          "Set up": 715,
+          "Disengage": 536,
+          "Ambush": 370,
+          "Engage": 396,
+          "Recover": 261,
+          "Extract": 380,
+          "Extracted": 1327,
+          "Rescue": 64,
+          "Eliminated": 2
+        }
+      },
+      {
+        "seed": 3,
+        "kills": 0,
+        "extractions": 12,
+        "objectives": 2,
+        "duration": 360,
+        "plans": {
+          "Loot": 222,
+          "Set up": 815,
+          "Disengage": 635,
+          "Ambush": 533,
+          "Engage": 197,
+          "Recover": 222,
+          "Extract": 403,
+          "Extracted": 1293,
+          "Hold": 10,
+          "Eliminated": 2
+        }
+      },
+      {
+        "seed": 4,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 304.5,
+        "plans": {
+          "Loot": 287,
+          "Set up": 527,
+          "Ambush": 199,
+          "Disengage": 538,
+          "Recover": 255,
+          "Engage": 120,
+          "Extract": 425,
+          "Extracted": 1309,
+          "Regroup": 6
+        }
+      },
+      {
+        "seed": 5,
+        "kills": 3,
+        "extractions": 15,
+        "objectives": 1,
+        "duration": 216,
+        "plans": {
+          "Loot": 232,
+          "Set up": 411,
+          "Ambush": 208,
+          "Disengage": 508,
+          "Recover": 188,
+          "Engage": 149,
+          "Extract": 295,
+          "Extracted": 564,
+          "Eliminated": 49
+        }
+      },
+      {
+        "seed": 6,
+        "kills": 2,
+        "extractions": 16,
+        "objectives": 2,
+        "duration": 260.5,
+        "plans": {
+          "Loot": 246,
+          "Set up": 474,
+          "Ambush": 235,
+          "Disengage": 561,
+          "Engage": 218,
+          "Recover": 179,
+          "Regroup": 7,
+          "Extract": 353,
+          "Extracted": 865
+        }
+      }
+    ]
+  },
+  {
+    "style": "Opportunist",
+    "kills": 10,
+    "extractions": 93,
+    "objectives": 11,
+    "sample": [
+      {
+        "seed": 1,
+        "kills": 1,
+        "extractions": 17,
+        "objectives": 2,
+        "duration": 248.5,
+        "plans": {
+          "Loot": 186,
+          "Set up": 474,
+          "Hold": 503,
+          "Disengage": 575,
+          "Engage": 88,
+          "Recover": 256,
+          "Extract": 368,
+          "Extracted": 537,
+          "Rescue": 7
+        }
+      },
+      {
+        "seed": 2,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 264,
+        "plans": {
+          "Loot": 285,
+          "Set up": 384,
+          "Hold": 576,
+          "Disengage": 395,
+          "Recover": 271,
+          "Engage": 60,
+          "Extract": 359,
+          "Extracted": 850
+        }
+      },
+      {
+        "seed": 3,
+        "kills": 2,
+        "extractions": 16,
+        "objectives": 2,
+        "duration": 336.5,
+        "plans": {
+          "Loot": 268,
+          "Set up": 506,
+          "Hold": 715,
+          "Disengage": 659,
+          "Recover": 269,
+          "Regroup": 12,
+          "Engage": 159,
+          "Extract": 586,
+          "Extracted": 846,
+          "Rescue": 25,
+          "Ambush": 5
+        }
+      },
+      {
+        "seed": 4,
+        "kills": 1,
+        "extractions": 12,
+        "objectives": 2,
+        "duration": 360,
+        "plans": {
+          "Loot": 319,
+          "Set up": 629,
+          "Hold": 772,
+          "Disengage": 813,
+          "Engage": 176,
+          "Recover": 165,
+          "Regroup": 7,
+          "Extract": 412,
+          "Extracted": 976,
+          "Rescue": 46,
+          "Ambush": 15,
+          "Eliminated": 2
+        }
+      },
+      {
+        "seed": 5,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 334,
+        "plans": {
+          "Loot": 284,
+          "Set up": 554,
+          "Hold": 734,
+          "Disengage": 457,
+          "Engage": 186,
+          "Recover": 418,
+          "Extract": 309,
+          "Extracted": 1047,
+          "Ambush": 10,
+          "Rescue": 21
+        }
+      },
+      {
+        "seed": 6,
+        "kills": 6,
+        "extractions": 12,
+        "objectives": 1,
+        "duration": 213,
+        "plans": {
+          "Loot": 246,
+          "Set up": 321,
+          "Hold": 247,
+          "Disengage": 499,
+          "Recover": 178,
+          "Engage": 235,
+          "Regroup": 6,
+          "Extract": 149,
+          "Extracted": 478,
+          "Eliminated": 209
+        }
+      }
+    ]
+  },
+  {
+    "style": "Pathfinder",
+    "kills": 2,
+    "extractions": 106,
+    "objectives": 12,
+    "sample": [
+      {
+        "seed": 1,
+        "kills": 2,
+        "extractions": 16,
+        "objectives": 2,
+        "duration": 292.5,
+        "plans": {
+          "Loot": 291,
+          "Set up": 290,
+          "Disengage": 608,
+          "Regroup": 25,
+          "Recover": 409,
+          "Engage": 100,
+          "Hold": 5,
+          "Extract": 584,
+          "Extracted": 1205,
+          "Ambush": 5
+        }
+      },
+      {
+        "seed": 2,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 252.5,
+        "plans": {
+          "Loot": 355,
+          "Set up": 228,
+          "Disengage": 487,
+          "Regroup": 18,
+          "Recover": 467,
+          "Hold": 94,
+          "Engage": 92,
+          "Extract": 503,
+          "Extracted": 798
+        }
+      },
+      {
+        "seed": 3,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 181,
+        "plans": {
+          "Loot": 292,
+          "Set up": 214,
+          "Disengage": 391,
+          "Recover": 330,
+          "Regroup": 6,
+          "Engage": 18,
+          "Hold": 6,
+          "Extract": 425,
+          "Extracted": 502
+        }
+      },
+      {
+        "seed": 4,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 199,
+        "plans": {
+          "Loot": 309,
+          "Set up": 237,
+          "Disengage": 510,
+          "Engage": 6,
+          "Recover": 407,
+          "Regroup": 6,
+          "Hold": 11,
+          "Extract": 507,
+          "Extracted": 407
+        }
+      },
+      {
+        "seed": 5,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 206,
+        "plans": {
+          "Loot": 327,
+          "Set up": 348,
+          "Disengage": 501,
+          "Hold": 12,
+          "Recover": 363,
+          "Engage": 10,
+          "Extract": 631,
+          "Regroup": 6,
+          "Extracted": 286
+        }
+      },
+      {
+        "seed": 6,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 221.5,
+        "plans": {
+          "Loot": 324,
+          "Set up": 376,
+          "Disengage": 347,
+          "Engage": 25,
+          "Recover": 379,
+          "Hold": 26,
+          "Regroup": 13,
+          "Extract": 517,
+          "Extracted": 663
+        }
+      }
+    ]
+  },
+  {
+    "style": "Protector",
+    "kills": 1,
+    "extractions": 107,
+    "objectives": 12,
+    "sample": [
+      {
+        "seed": 1,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 246.5,
+        "plans": {
+          "Loot": 301,
+          "Extract": 619,
+          "Set up": 253,
+          "Hold": 135,
+          "Disengage": 344,
+          "Recover": 148,
+          "Engage": 24,
+          "Extracted": 1146
+        }
+      },
+      {
+        "seed": 2,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 217,
+        "plans": {
+          "Loot": 252,
+          "Extract": 876,
+          "Set up": 179,
+          "Hold": 126,
+          "Disengage": 589,
+          "Recover": 110,
+          "Engage": 32,
+          "Extracted": 452
+        }
+      },
+      {
+        "seed": 3,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 172.5,
+        "plans": {
+          "Loot": 216,
+          "Extract": 688,
+          "Set up": 155,
+          "Hold": 142,
+          "Disengage": 324,
+          "Recover": 170,
+          "Extracted": 381,
+          "Engage": 6
+        }
+      },
+      {
+        "seed": 4,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 231,
+        "plans": {
+          "Loot": 310,
+          "Extract": 651,
+          "Set up": 130,
+          "Hold": 98,
+          "Disengage": 487,
+          "Recover": 172,
+          "Extracted": 936
+        }
+      },
+      {
+        "seed": 5,
+        "kills": 1,
+        "extractions": 17,
+        "objectives": 2,
+        "duration": 306.5,
+        "plans": {
+          "Loot": 319,
+          "Extract": 833,
+          "Set up": 316,
+          "Hold": 235,
+          "Disengage": 639,
+          "Recover": 141,
+          "Engage": 220,
+          "Ambush": 54,
+          "Extracted": 933
+        }
+      },
+      {
+        "seed": 6,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 222,
+        "plans": {
+          "Loot": 296,
+          "Extract": 813,
+          "Set up": 184,
+          "Disengage": 617,
+          "Hold": 197,
+          "Recover": 172,
+          "Engage": 55,
+          "Extracted": 342
+        }
+      }
+    ]
+  },
+  {
+    "style": "Adaptive",
+    "kills": 4,
+    "extractions": 92,
+    "objectives": 12,
+    "sample": [
+      {
+        "seed": 1,
+        "kills": 0,
+        "extractions": 11,
+        "objectives": 2,
+        "duration": 360,
+        "plans": {
+          "Loot": 281,
+          "Set up": 798,
+          "Disengage": 779,
+          "Hold": 319,
+          "Recover": 252,
+          "Engage": 255,
+          "Extract": 248,
+          "Extracted": 1339,
+          "Ambush": 60,
+          "Eliminated": 1
+        }
+      },
+      {
+        "seed": 2,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 201,
+        "plans": {
+          "Loot": 240,
+          "Set up": 328,
+          "Disengage": 420,
+          "Hold": 171,
+          "Recover": 257,
+          "Extract": 272,
+          "Extracted": 736
+        }
+      },
+      {
+        "seed": 3,
+        "kills": 2,
+        "extractions": 16,
+        "objectives": 2,
+        "duration": 353,
+        "plans": {
+          "Loot": 341,
+          "Set up": 691,
+          "Disengage": 752,
+          "Hold": 250,
+          "Engage": 123,
+          "Recover": 215,
+          "Extract": 491,
+          "Extracted": 1385
+        }
+      },
+      {
+        "seed": 4,
+        "kills": 2,
+        "extractions": 11,
+        "objectives": 2,
+        "duration": 360,
+        "plans": {
+          "Loot": 190,
+          "Set up": 902,
+          "Hold": 500,
+          "Disengage": 933,
+          "Recover": 175,
+          "Engage": 291,
+          "Extract": 255,
+          "Extracted": 1063,
+          "Rescue": 21,
+          "Eliminated": 2
+        }
+      },
+      {
+        "seed": 5,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 181.5,
+        "plans": {
+          "Loot": 309,
+          "Set up": 308,
+          "Hold": 110,
+          "Disengage": 407,
+          "Recover": 246,
+          "Extract": 321,
+          "Engage": 27,
+          "Extracted": 462
+        }
+      },
+      {
+        "seed": 6,
+        "kills": 0,
+        "extractions": 18,
+        "objectives": 2,
+        "duration": 249,
+        "plans": {
+          "Loot": 283,
+          "Set up": 442,
+          "Hold": 238,
+          "Disengage": 521,
+          "Engage": 174,
+          "Recover": 201,
+          "Extract": 398,
+          "Extracted": 737,
+          "Regroup": 6
+        }
+      }
+    ]
+  }
+]
