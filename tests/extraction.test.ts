@@ -9,6 +9,8 @@ import {perceive,visionRange,hearingRange} from '../src/v2/perception';
 import {createTacticalDirector} from '../src/v2/tactics';
 import {reconstructMatch} from '../src/v2/replay';
 import {simulate} from '../src/v2/match';
+import {simulate as simulate250} from '../src/v2/match-v250';
+import {ENGINE_VERSION} from '../src/v2/model';
 
 const world=newWorld(1203);
 const input=setup(world,Object.values(world.game.proTeams).slice(0,3),'extraction-rules');
@@ -74,14 +76,17 @@ test('old league rules migrate for future matches while archived 2.4 replays sta
   const saved=structuredClone(world);saved.rule='scarce';validateWorld(saved);assert.equal(saved.rule,'limited');
   assert.equal(setup(saved,input.teams,'next').extractionRule,'limited');
   const match=simulate({...input,seed:42},true);
-  assert.equal(match.engineVersion,'2.5.0');assert.equal(match.extractionRule,'limited');
+  assert.equal(match.engineVersion,ENGINE_VERSION);assert.equal(match.extractionRule,'limited');
   assert.ok(match.frames.every(f=>f.exits?.every(e=>e.used<=3)));
   assert.ok(Object.values(match.stats).reduce((n,s)=>n+s.extractions,0)<=12);
   assert.equal(match.items.some(i=>i.kind==='pack'),false);
-  assert.ok(match.frames.at(-1)!.items.every(i=>['lost','secured'].includes(i.state)));
+  assert.ok(match.frames.at(-1)!.items.every(i=>['lost','secured'].includes(i.state)||i.state==='consumed'&&match.items.find(x=>x.id===i.id)?.kind==='supply'));
 });
-test('a complete match ends on the twelfth departure and loses every stranded carrier and item immediately',()=>{
-  const data=JSON.parse(fs.readFileSync('tests/final-extraction-fixture.json','utf8'));
+// The preserved 2.5.0 fixture keeps its frozen engine; 2.6.0 exercises the same lifecycle with its own seed.
+for(const [label,engine,seed] of [['2.5.0 fixture',simulate250,undefined],['current engine',simulate,7]] as const)
+test(`a complete match ends on the twelfth departure and loses every stranded carrier and item immediately (${label})`,()=>{
+  const data=JSON.parse(fs.readFileSync('tests/final-extraction-fixture.json','utf8'));if(seed!==undefined)data.seed=seed;
+  const simulate=engine;
   const match=simulate(data,true),fast=simulate(data,false);
   assert.equal(match.checksum,fast.checksum);
   const departures=match.events.filter(e=>e.type==='extracted');assert.equal(departures.length,12);
@@ -94,6 +99,7 @@ test('a complete match ends on the twelfth departure and loses every stranded ca
   assert.ok(stranded.length>0,'Exercise actual surviving players at final closure');
   for(const event of stranded){assert.equal(event.time,match.duration);assert.equal(match.stats[event.target!].extractions,0);}
   for(const item of match.items){
+    if(item.kind==='supply'){assert.ok(['lost','consumed'].includes(item.state));continue;}
     assert.ok(['secured','lost'].includes(item.state));
     if(item.state==='secured')assert.equal(match.stats[item.carrier!].extractions,1);
   }

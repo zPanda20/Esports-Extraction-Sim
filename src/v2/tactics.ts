@@ -4,6 +4,7 @@ import {distance, clamp} from './map';
 import {tacticalProfile} from './leadership';
 import {perceive} from './perception';
 import {extractionRegion} from './extraction';
+import {chooseHeal,kitSize} from './health';
 
 export interface Contact extends Point {id:string;teamId:string;hp:number;shield:number;seenAt:number;sharedAt:number;underFire:boolean;status?:Agent['status'];source?:'seen'|'heard';firingAt?:string;fireTime?:number;}
 export interface TacticalOrder {goal:Point;action:string;fight:boolean;focusId?:string;reviveId?:string;itemId?:string;assignment:string;recover?:boolean;}
@@ -32,7 +33,7 @@ export function fightAssessment(profile:TacticalProfile, friends:Agent[], contac
   const wounded=friends.reduce((n,u)=>n+u.hp,0)/Math.max(1,friends.length)<47;
   const carrying=friends.some(u=>u.objective);
   const thirdParty=new Set(contacts.map(c=>c.teamId)).size>1&&contacts.some(c=>c.underFire);
-  const opportunity=thirdParty||contacts.some(c=>c.hp+c.shield<95)||contacts.length<friends.length;
+  const opportunity=thirdParty||contacts.some(c=>c.hp+c.shield<95||c.shield<=0)||contacts.length<friends.length;
   const threshold=1.3-profile.aggression*.5+(carrying?profile.objectivePriority*.35:0);
   const retreat=wounded||ratio<.62+(1-profile.risk)*.3||(carrying&&ratio<1+profile.objectivePriority*.25);
   let attack=!retreat&&(ratio>=threshold||(profile.style==='Opportunist'&&thirdParty&&ratio>.78));
@@ -128,7 +129,8 @@ export function createTacticalDirector(input:MatchInput, arena:Arena, agents:Age
       const nearby=battleContacts.filter(c=>!c.status||c.status==='active');
       const ready=members.filter(u=>distance(u,here)<190),noise=(hash(`${input.seed}:${team.id}:${Math.floor(now/5)}`)%2001)/1000-1;
       const assessment=fightAssessment(profile,ready,nearby,noise);
-      const focus=[...nearby].sort((a,b)=>(a.hp+a.shield)*.8+distance(here,a)*.25-(b.hp+b.shield)*.8-distance(here,b)*.25)[0];
+      const focusCost=(c:Contact)=>(c.hp+c.shield)*.8+distance(here,c)*.25-(c.shield<=0?35+profile.calling*.3:0);
+      const focus=[...nearby].sort((a,b)=>focusCost(a)-focusCost(b))[0];
       const down=agents.filter(a=>a.teamId===team.id&&a.status==='downed').sort((a,b)=>distance(here,a)-distance(here,b))[0];
       const hasCargo=members.some(u=>u.objective||u.items.some(id=>items.find(i=>i.id===id)?.owner!==team.id));
       const averageHP=members.reduce((n,u)=>n+u.hp,0)/members.length;
@@ -183,8 +185,8 @@ export function createTacticalDirector(input:MatchInput, arena:Arena, agents:Age
         plan='Hide';reason='Last survivor: break sight and stay concealed until the area clears';goal=hidingPlace!;
       }else if(solo&&!nearby.length&&now-(s.lastThreatAt??-100)<5){
         plan='Hide';reason='Stay concealed and check that pursuit has passed';goal=s.plan==='Hide'?s.goal:here;
-      }else if(solo&&!nearby.length&&(averageHP<30||!down&&(averageHP<85||members[0].shield<50))){
-        plan='Recover health';reason='No nearby opponents perceived; recover before moving';goal=s.plan==='Hide'?s.goal:here;
+      }else if(solo&&!nearby.length&&!!chooseHeal(members[0])&&(averageHP<30||!down&&(averageHP<85||members[0].shield<50))){
+        plan='Recover health';reason='No nearby opponents perceived; heal before moving';goal=s.plan==='Hide'?s.goal:here;
       }else if(thirdPartyWatch){
         plan='Third-party watch';reason='Let the rival squads weaken each other; wait for damage or a casualty';
         const rivals=centroid(nearby),d=Math.max(1,distance(here,rivals));
@@ -236,10 +238,13 @@ export function createTacticalDirector(input:MatchInput, arena:Arena, agents:Age
         const score=(i:WorldItem)=>distance(here,i)+threat(i,contacts)*(180+profile.calling*4);
         const choose=(kind:WorldItem['kind'])=>available.filter(i=>i.kind===kind).sort((a,b)=>score(a)-score(b))[0];
         const permit=choose('pack'),objective=choose('objective');
+        const lowOnHeals=members.reduce((n,u)=>n+kitSize(u.heals),0)<members.length*2;
+        const supply=lowOnHeals?choose('supply'):undefined;
         const gear=available.filter(i=>i.kind==='equipment'&&members.some(u=>!u.items.some(id=>{const own=items.find(g=>g.id===id);return own?.item?.category===i.item?.category&&(own.item.tier>= (i.item?.tier??0));}))).sort((a,b)=>score(a)-score(b))[0];
         if(finalOpen||bank&&(!missingPermit||!permit&&members.some(u=>u.pack))){plan='Extract';reason=finalOpen?'Final three seats: reach the emergency exit before it closes':'Bank cargo at an available exit with room for the squad';goal=exit;}
         else if(missingPermit&&permit&&(bank||now>70)){plan='Recover';reason='Secure extraction access before committing more loot';goal=permit;itemId=permit.id;}
         else if(gear&&now<26){plan='Loot';reason='Equip the squad before contesting objectives';goal=gear;itemId=gear.id;}
+        else if(supply&&distance(here,supply)<260){plan='Loot';reason='Restock healing before the next fight';goal=supply;itemId=supply.id;}
         else if(objective&&!members.every(u=>u.objective)){plan='Recover';reason='Recover a public objective with escorts';goal=objective;itemId=objective.id;}
         else if(gear){plan='Loot';reason='Recover useful equipment along a safer route';goal=gear;itemId=gear.id;}
         else if(!missingPermit&&now>90){plan='Extract';reason='Secure survival points and preserve equipment';goal=exit;}
@@ -296,7 +301,7 @@ export function createTacticalDirector(input:MatchInput, arena:Arena, agents:Age
           } else if(s.plan==='Disengage'){
             point=coverPoint(u,s.goal,contacts,false,profile.coordination);assignment=u.objective?'Carrier retreat':'Covering retreat';
           } else if(u.id===medic?.id){assignment='Revive';}
-          else if(u.id===runner?.id){assignment=s.loot.get(itemId!)?.kind==='pack'?'Permit runner':'Objective runner';}
+          else if(u.id===runner?.id){assignment=s.loot.get(itemId!)?.kind==='pack'?'Permit runner':s.loot.get(itemId!)?.kind==='supply'?'Supply runner':'Objective runner';}
           else if(s.plan==='Extract'){
             const carrier=members.find(m=>m.objective);
             assignment=u.objective?'Bank objective':carrier?'Screen carrier':'Extract';
@@ -327,6 +332,9 @@ export function createTacticalDirector(input:MatchInput, arena:Arena, agents:Age
       if(!['Engage','Set up'].includes(s.plan))s.engagement=undefined;
     }
   }
-  return {update,orders,initialProfiles,hearExtraction,sitesChanged:()=>{for(const s of squads.values())s.nextCall=0;},alerts:(now:number)=>alarms.filter(a=>now-a.time<7).map(a=>({...a})),frames:()=>[...squads].map(([id,s])=>frame(id,s)),
+  function coverFrom(unit:Agent,threats:Point[]):Point|undefined{
+    return covers.filter(p=>distance(p,unit)<150&&threats.every(t=>!nav.visible(t,p))).sort((a,b)=>distance(a,unit)-distance(b,unit))[0];
+  }
+  return {update,orders,initialProfiles,hearExtraction,coverFrom,sitesChanged:()=>{for(const s of squads.values())s.nextCall=0;},alerts:(now:number)=>alarms.filter(a=>now-a.time<7).map(a=>({...a})),frames:()=>[...squads].map(([id,s])=>frame(id,s)),
     contacts:(teamId:string)=>[...(squads.get(teamId)?.contacts.values()??[])]};
 }

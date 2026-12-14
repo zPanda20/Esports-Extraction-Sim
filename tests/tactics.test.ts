@@ -95,7 +95,7 @@ test('weaker teamwork produces looser movement and less shared target discipline
 test('2.1.0 archives still reconstruct with their original engine; new records snapshot leadership',()=>{
   const input=setup(world,Object.values(world.game.proTeams).slice(0,6),'legacy-tactics-check');
   const old=oldEngine(input,false);assert.equal(old.engineVersion,'2.1.0');assert.equal(reconstructMatch(old,false).checksum,old.checksum);
-  const current=simulate(input,true);assert.equal(current.engineVersion,'2.5.0');
+  const current=simulate(input,true);assert.equal(current.engineVersion,'2.6.0');
   assert.equal(reconstructMatch(current,false).checksum,current.checksum);
   assert.equal(Object.keys(current.tactics!).length,6);assert.ok(current.frames.every(f=>f.squads?.length===6));
   const saved=JSON.stringify(current.tactics);input.players[input.teams[0].roster[0]].leadershipStyle='Aggressor';assert.equal(JSON.stringify(current.tactics),saved);

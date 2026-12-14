@@ -78,3 +78,9 @@ extraction.ts owns the mutable site ledger, atomic three-seat completion, seeded
 perception.ts now hears only recent physical movement or gunshots. Gunshots use vision distance with no cone/LOS restriction; footsteps use the shorter hearing distance. tactics.ts receives extraction alarms as location-only reports, never live enemy contacts. Capacity changes interrupt the next tactical call; closed exits are excluded and insufficient room increases route cost.
 
 New match inputs use the limited rule; validation migrates the future league rule without changing archived inputs. The old comparison UI is removed. Frozen match-v240, tactics-v240, perception-v240 and leadership-v240 preserve earlier behavior, verified by replay-v240-fixture.json.
+
+## Shields, health and healing (2.6.0)
+
+health.ts owns maximum shield by armour tier, heal capacity and starting kits by backpack tier, heal priorities, heal application and the per-weapon shield/health multiplier hook (`weaponProfile`, neutral for every current weapon until typed weapons arrive). match.ts applies damage to shields first with overflow to health, emits a `crack` event when a shield breaks, removes passive regeneration, runs timed heal uses that are spent on completion, drops unused heals as `supply` items on elimination, and places medical supplies beside each cache. A cracked athlete with shield heals takes a short fallback to the nearest cover hidden from the threats that can see them (`director.coverFrom`). tactics.ts favours cracked opponents as focus targets, treats them as an opportunity, restocks from nearby supplies when the squad is short, and enters solo recovery only with a usable heal. Frames record maximum shield, heal counts and the heal in progress.
+
+match-v250, tactics-v250, perception-v250, leadership-v250 and extraction-v250 freeze the complete 2.5.0 chain; replay-v250-fixture.json verifies its checksum (f9d4f788).
