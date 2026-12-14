@@ -13,7 +13,7 @@ npm run dev
 
 Open the address printed by Vite. The default development address is `http://localhost:3000`. No account, API key, or database server is required.
 
-For a static host such as GitHub Pages, run `npm run build` and serve the contents of `dist/`. Relative asset paths support project subdirectories. Run `npm run preview` to try the production build locally. For a single offline file, run `npm run portable`. Both build outputs are generated locally and excluded from Git.
+For a static host such as GitHub Pages, run `npm run build` and serve the contents of `dist/`. This repository publishes automatically: `.github/workflows/deploy-pages.yml` builds and deploys the game on every push to `main`. In the repository's **Settings → Pages**, **Source** must be set to **GitHub Actions**; "Deploy from a branch" serves the unbuilt source and shows a blank page. Relative asset paths support project subdirectories. Run `npm run preview` to try the production build locally. For a single offline file, run `npm run portable`. Both build outputs are generated locally and excluded from Git.
 
 ## Local saves
 
