@@ -16,7 +16,7 @@ function scene(count=2,cover=false){
   const agents:Agent[]=input.teams.flatMap((t,i)=>t.roster.map((id,j)=>({id,teamId:t.id,name:id,role:'Assault',x:i?350:200,y:280+j*15+(i===2?45:0),facing:i?Math.PI:0,heading:i?Math.PI:0,awareness:90,hp:100,shield:60,status:'active',aim:75,movement:70,decision:95,teamwork:95,aggression:.5,items:[],action:'',path:[],fireAt:0,abilityAt:25,lastHit:-100,bleedAt:50,reviveProgress:0,exfilProgress:0,attackers:{},stats:emptyStats()})));
   const arena:Arena={id:`senses-${cover}`,name:'Senses',width:1000,height:700,accent:'#fff',ground:'#000',description:'Fixture',buildings:[],obstacles:cover?[{x:150,y:350,w:100,h:15,name:'Screen',kind:'wall'}]:[],exits:[{x:80,y:350,name:'Exit',opens:70}],sites:[{x:700,y:500,name:'Core'}],caches:[{x:700,y:500}]};
   const items:WorldItem[]=[{id:'core',kind:'objective',name:'Core',state:'ground',value:5,x:700,y:500}];
-  const director=createTacticalDirector(input,arena,agents,items,()=>{});
+  const director=createTacticalDirector(input,arena,agents,items,()=>{},undefined,{survivalCaution:false});
   return {input,agents,arena,items,director};
 }
 test('sight has a front cone and hard range; hearing is shorter, all-directional and ignores cover',()=>{
@@ -44,18 +44,18 @@ test('third-party squads wait outside an intact rival fight and commit after an 
   const s=scene(3);s.director.update(0);s.director.update(4);
   assert.equal(s.director.frames()[0].plan,'Third-party watch');assert.ok(s.agents.slice(0,3).every(u=>!s.director.orders.get(u.id)!.fight));
   s.agents[3].status='downed';s.agents[3].hp=0;s.agents[3].shield=0;s.director.update(8);
-  assert.equal(s.director.frames()[0].plan,'Engage');assert.match(s.director.frames()[0].reason,/casualties/);
+  assert.ok(['Engage','Push'].includes(s.director.frames()[0].plan));assert.match(s.director.frames()[0].reason,/casualties/);
   assert.ok(s.agents.slice(0,3).every(u=>s.director.orders.get(u.id)!.fight));
   s.agents[0].lastShotAt=11.5;s.agents[0].lastShotTarget=s.agents[4].id;s.director.update(12);
-  assert.equal(s.director.frames()[0].plan,'Engage','The third party follows through after joining');
+  assert.ok(['Engage','Push'].includes(s.director.frames()[0].plan),'The third party follows through after joining');
 });
 test('aggressors prioritize a nearby fight; passive squads fight unobstructed close contacts',()=>{
   const s=scene();s.input.players[s.input.teams[0].iglId!].leadershipStyle='Aggressor';
-  const d=createTacticalDirector(s.input,s.arena,s.agents,s.items,()=>{});d.update(0);d.update(4);
-  assert.equal(d.frames()[0].plan,'Engage');assert.ok(s.agents.slice(0,3).every(u=>d.orders.get(u.id)!.fight));
+  const d=createTacticalDirector(s.input,s.arena,s.agents,s.items,()=>{},undefined,{survivalCaution:false});d.update(0);d.update(4);
+  assert.ok(['Engage','Push'].includes(d.frames()[0].plan));assert.ok(s.agents.slice(0,3).every(u=>d.orders.get(u.id)!.fight));
   const passive=scene();passive.input.players[passive.input.teams[0].iglId!].leadershipStyle='Protector';passive.agents.slice(3).forEach(u=>u.x=235);
-  const p=createTacticalDirector(passive.input,passive.arena,passive.agents,passive.items,()=>{});p.update(0);p.update(4);
-  assert.equal(p.frames()[0].plan,'Engage');assert.equal(canOpenFire({goal:{x:0,y:0},action:'Hold',assignment:'Watch',fight:false},passive.agents[0],passive.agents[3],4),true);
+  const p=createTacticalDirector(passive.input,passive.arena,passive.agents,passive.items,()=>{},undefined,{survivalCaution:false});p.update(0);p.update(4);
+  assert.ok(['Engage','Push'].includes(p.frames()[0].plan));assert.equal(canOpenFire({goal:{x:0,y:0},action:'Hold',assignment:'Watch',fight:false},passive.agents[0],passive.agents[3],4),true);
 });
 test('a solo survivor hides from a squad, waits for pursuit to clear, heals, then revives',()=>{
   const s=scene(2,true),u=s.agents[0];s.agents[1].status=s.agents[2].status='downed';u.hp=20;u.heals={cell:1,battery:0,syringe:2,medkit:0};
@@ -71,15 +71,15 @@ test('a solo survivor hides from a squad, waits for pursuit to clear, heals, the
 });
 test('a solo takes a feasible duel or forced fight instead of hiding indefinitely',()=>{
   const duel=scene(2,true);duel.agents[1].status=duel.agents[2].status='dead';duel.agents[4].status=duel.agents[5].status='dead';duel.director.update(0);duel.director.update(4);
-  assert.equal(duel.director.frames()[0].plan,'Engage');assert.match(duel.director.frames()[0].reason,/duel/);
-  const trapped=scene();trapped.agents[1].status=trapped.agents[2].status='dead';trapped.director.update(0);trapped.director.update(4);assert.equal(trapped.director.frames()[0].plan,'Engage');assert.match(trapped.director.frames()[0].reason,/forced/);
-  const final=scene(2,true);final.agents[1].status=final.agents[2].status='dead';const zone={center:{x:250,y:300},nextCenter:{x:250,y:300},finalCenter:{x:250,y:300},radius:140,nextRadius:70,closesAt:20,phase:6};final.director.update(0,zone);final.director.update(4,zone);assert.equal(final.director.frames()[0].plan,'Engage');
+  assert.ok(['Engage','Push'].includes(duel.director.frames()[0].plan));assert.match(duel.director.frames()[0].reason,/duel/);
+  const trapped=scene();trapped.agents[1].status=trapped.agents[2].status='dead';trapped.director.update(0);trapped.director.update(4);assert.ok(['Engage','Push'].includes(trapped.director.frames()[0].plan));assert.match(trapped.director.frames()[0].reason,/forced/);
+  const final=scene(2,true);final.agents[1].status=final.agents[2].status='dead';const zone={center:{x:250,y:300},nextCenter:{x:250,y:300},finalCenter:{x:250,y:300},radius:140,nextRadius:70,closesAt:20,phase:6};final.director.update(0,zone);final.director.update(4,zone);assert.ok(['Engage','Push'].includes(final.director.frames()[0].plan));
 });
 test('new replays record facing and local knowledge, preserve old results, and never place rivals on top of one another',()=>{
   const fixture=JSON.parse(fs.readFileSync('tests/replay-v230-fixture.json','utf8'));assert.equal(reconstructMatch(fixture,false).checksum,fixture.checksum);
   const input=structuredClone(fixture.inputSnapshot);input.seed=17;
   for(const t of input.teams){t.iglId=t.roster[0];for(const id of t.roster)input.players[id].leadershipStyle='Aggressor';}
-  const m=simulate(input,true);assert.equal(m.engineVersion,'2.6.0');assert.equal(simulate(input,false).checksum,m.checksum);
+  const m=simulate(input,true);assert.equal(m.engineVersion,'2.7.0');assert.equal(simulate(input,false).checksum,m.checksum);
   const nav=navigation(replayArena(m));
   for(const f of m.frames){
     for(const u of f.agents){assert.ok(Number.isFinite(u.facing));for(const id of u.perceivedIds??[]){const e=f.agents.find(a=>a.id===id)!;assert.ok(Math.hypot(u.x-e.x,u.y-e.y)<=u.vision!+.01);}}

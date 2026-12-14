@@ -34,7 +34,9 @@ export function drawArena(ctx:CanvasRenderingContext2D,map:Arena,frame:Frame,tim
     const zone=frame.zone,center=zone?.center??{x:w/2,y:h/2},radius=zone?.radius??frame.ring;
     ctx.fillStyle='#bd386344';ctx.beginPath();ctx.rect(0,0,w,h);ctx.arc(center.x,center.y,Math.max(.01,radius),0,Math.PI*2,true);ctx.fill('evenodd');ctx.strokeStyle='#ff7792';ctx.lineWidth=3/scale;ctx.beginPath();ctx.arc(center.x,center.y,radius,0,Math.PI*2);ctx.stroke();
     if(zone){ctx.setLineDash([12/scale,8/scale]);ctx.strokeStyle='#ecf6a9';ctx.lineWidth=1.5/scale;ctx.beginPath();ctx.arc(zone.nextCenter.x,zone.nextCenter.y,Math.max(1,zone.nextRadius),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-      const f=zone.finalCenter,d=12/scale;ctx.strokeStyle='#ecf6a9';ctx.beginPath();ctx.moveTo(f.x-d,f.y);ctx.lineTo(f.x+d,f.y);ctx.moveTo(f.x,f.y-d);ctx.lineTo(f.x,f.y+d);ctx.stroke();ctx.fillStyle='#eff8bb';ctx.font=`${10/scale}px monospace`;ctx.textAlign='center';ctx.fillText('FINAL ZONE · PUBLIC',f.x,f.y-18/scale);
+      const f=zone.finalCenter,d=12/scale;ctx.strokeStyle='#ecf6a9';ctx.beginPath();ctx.moveTo(f.x-d,f.y);ctx.lineTo(f.x+d,f.y);ctx.moveTo(f.x,f.y-d);ctx.lineTo(f.x,f.y+d);ctx.stroke();ctx.fillStyle='#eff8bb';ctx.font=`${10/scale}px monospace`;ctx.textAlign='center';ctx.fillText(zone.rings?'FINAL RING · VIEWERS ONLY':'FINAL ZONE · PUBLIC',f.x,f.y-18/scale);
+      // 2.7.0 forecast: squads see only the next ring; the broadcast sees every future ring.
+      if(zone.rings){ctx.setLineDash([3/scale,7/scale]);ctx.strokeStyle='#ecf6a955';ctx.lineWidth=1/scale;for(const r of zone.rings.slice(zone.phase+1))if(r.radius>0){ctx.beginPath();ctx.arc(r.x,r.y,r.radius,0,Math.PI*2);ctx.stroke();}ctx.setLineDash([]);}
     }
   }else for(const e of frame.exits??map.exits.map(e=>({...e,id:e.name,used:0,capacity:Infinity}))){
     const limited=!!frame.exits,closed=limited&&e.used>=e.capacity,open=time>=e.opens&&!closed;

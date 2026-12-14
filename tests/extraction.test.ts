@@ -10,6 +10,7 @@ import {createTacticalDirector} from '../src/v2/tactics';
 import {reconstructMatch} from '../src/v2/replay';
 import {simulate} from '../src/v2/match';
 import {simulate as simulate250} from '../src/v2/match-v250';
+import {simulate as simulate260} from '../src/v2/match-v260';
 import {ENGINE_VERSION} from '../src/v2/model';
 
 const world=newWorld(1203);
@@ -83,7 +84,7 @@ test('old league rules migrate for future matches while archived 2.4 replays sta
   assert.ok(match.frames.at(-1)!.items.every(i=>['lost','secured'].includes(i.state)||i.state==='consumed'&&match.items.find(x=>x.id===i.id)?.kind==='supply'));
 });
 // The preserved 2.5.0 fixture keeps its frozen engine; 2.6.0 exercises the same lifecycle with its own seed.
-for(const [label,engine,seed] of [['2.5.0 fixture',simulate250,undefined],['current engine',simulate,7]] as const)
+for(const [label,engine,seed] of [['2.5.0 fixture',simulate250,undefined],['2.6.0 engine',simulate260,7],['current engine',simulate,8]] as const)
 test(`a complete match ends on the twelfth departure and loses every stranded carrier and item immediately (${label})`,()=>{
   const data=JSON.parse(fs.readFileSync('tests/final-extraction-fixture.json','utf8'));if(seed!==undefined)data.seed=seed;
   const simulate=engine;

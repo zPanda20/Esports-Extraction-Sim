@@ -93,3 +93,41 @@ Same-input comparison, 60 exhibition matches from three generated leagues, saved
 | Heal uses per match | — | 33.9 |
 
 Removing regeneration changed the survival economy but not combat's weight in scoring: heals replace regeneration, and time-to-down and fight frequency are unchanged. Typed weapons, abilities and fight-selection changes are expected to carry that. Not verified in a browser.
+
+## Strategy layer, ALGS-style ring and fight movement — 2.7.0, 14 December 2026
+
+All **59 automated checks** passed, including seven new strategy checks:
+- frozen 2.6.0 extraction and royale replays reconstruct exactly;
+- rings are nested and seeded, damage escalates, and every ring ends with a final close;
+- squads only learn the next ring, and only Recon players read beacons;
+- strongholds cover every structure;
+- royales are decided by fights, with ring calls, champion calls and throttled push calls;
+- a committed push downs a player in a median of 2–9 seconds;
+- players reposition during gunfights.
+
+Style unit tests run with survival caution off, so they still isolate style logic. Push is accepted wherever a test expects a committed engagement. TypeScript and the production build passed. The royale broadcast was checked in Chrome: future rings, final-ring marker, callout banner and feed.
+
+**Battle royale, 20 squads, six seeds, the same seeds for both engines** (squads alive):
+
+| | 2:00 | 4:00 | 6:00 | 7:00 | 8:00 | 9:00 | Zone deaths | Winner left standing |
+|---|---|---|---|---|---|---|---|---|
+| 2.6.0 | 20 | 19–20 | 18–20 | 18–19 | 15–19 | 13–16 | 8–15 | 3 of 6 |
+| 2.7.0 | 20 | 16–20 | 12–17 | 8–13 | 3–6 | 1–3 | 1–4 | 6 of 6 |
+
+Committed pushes in 2.7.0 downed a player in a median 5.5 s (25th–75th percentile 2.5–9.5 s; 214 downs).
+
+**Extraction, 60 saved matches from three leagues, identical inputs:**
+
+| | 2.6.0 | 2.7.0 |
+|---|---:|---:|
+| Matches that filled all 12 seats | 22 | 27 |
+| Matches that hit the 6:00 deadline | 36 | 9 |
+| Extractions per match | 9.8 | 10.5 |
+| Players stranded per match | 4.2 | 0.9 |
+| Kills per match | 4.1 | 6.6 |
+| Share of points from kills | 10% | 14% |
+| Median seconds to down a player | 20.5 | 8.5 |
+
+Extraction rules are unchanged; only squad behaviour differs. The squads alive at the final ring vary from 1 to 6 across seeds; most finals are 2–4 squads. These are behaviour samples from generated rosters, not balance certification.
+
+Full-season validation on 2.7.0 completed: **787 archived matches**, playoffs and finals ran through, world champion **Talon Esports**, **512 player records**, about **480 seconds**. Career and archive totals reconciled, rosters validated, and the first archived match reconstructed.

@@ -1,6 +1,6 @@
 import type { GameState, ItemState, PlayerState, TeamState, SimulatedMatchResult } from '../types';
 
-export const ENGINE_VERSION = '2.6.0';
+export const ENGINE_VERSION = '2.7.0';
 export type ExtractionRule = 'open' | 'scarce' | 'limited';
 export type Point = { x: number; y: number };
 export type Status = 'active' | 'downed' | 'dead' | 'extracted';
@@ -12,7 +12,7 @@ export interface MatchInput {
   competition?: 'regular' | 'playoffs' | 'exhibition';
 }
 export interface MatchEventV2 {
-  id: string; time: number; type: 'shot'|'damage'|'crack'|'down'|'kill'|'revive'|'heal'|'loot'|'objective'|'extraction_start'|'extraction_cancel'|'extracted'|'decision'|'ability'|'zone'|'end';
+  id: string; time: number; type: 'shot'|'damage'|'crack'|'callout'|'down'|'kill'|'revive'|'heal'|'loot'|'objective'|'extraction_start'|'extraction_cancel'|'extracted'|'decision'|'ability'|'zone'|'end';
   actor?: string; target?: string; teamId?: string; position?: Point; itemId?: string; amount?: number; text: string;
 }
 export type HealKind = 'cell'|'battery'|'syringe'|'medkit';
@@ -22,7 +22,7 @@ export interface Agent extends Point {
   id: string; teamId: string; name: string; role: string; hp: number; shield: number; status: Status;
   aim: number; movement: number; decision: number; teamwork: number; aggression: number;
   awareness?:number; facing?:number; heading?:number; nextLookAt?:number; scanUntil?:number; scanIndex?:number;
-  lastShotAt?:number; lastShotTarget?:string; maxShield?:number; heals?:HealKit; healCapacity?:number; healing?:{kind:HealKind;until:number}; crackedAt?:number; fallback?:{point:Point;until:number}; lastMovedAt?:number; exfilSiteId?:string;
+  lastShotAt?:number; lastShotTarget?:string; maxShield?:number; heals?:HealKit; healCapacity?:number; healing?:{kind:HealKind;until:number}; crackedAt?:number; fallback?:{point:Point;until:number}; microGoal?:Point; microUntil?:number; moveAt?:number; beaconProgress?:number; lastMovedAt?:number; exfilSiteId?:string;
   items: string[]; objective?: string; pack?: string; action: string; destination?: Point; path: Point[];
   targetId?:string; reactAt?:number; fireAt: number; abilityAt: number; lastHit: number; bleedAt: number; reviveProgress: number; exfilProgress: number;
   downedBy?: string; attackers: Record<string, number>; stats: AthleteStats; eliminatedAt?: number;
@@ -32,7 +32,7 @@ export interface WorldItem extends Point {
   state: 'ground'|'carried'|'secured'|'lost'|'consumed'; value: number; item?: ItemState;
 }
 export interface AgentFrame extends Point { id: string; hp: number; shield: number; status: Status; action: string; objective?: string; pack?: string; progress: number; destination?: Point; maxShield?:number; heals?:HealKit; healing?:HealKind; facing?:number; vision?:number; hearing?:number; perceivedIds?:string[]; }
-export interface ZoneState {center:Point;nextCenter:Point;finalCenter:Point;radius:number;nextRadius:number;closesAt:number;phase:number;}
+export interface ZoneState {center:Point;nextCenter:Point;finalCenter:Point;radius:number;nextRadius:number;closesAt:number;phase:number;closing?:boolean;rings?:(Point&{radius:number})[];}
 export interface SquadFrame {teamId:string;leaderId:string;style:string;plan:string;reason:string;goal:Point;focusId?:string;coordination:number;}
 export interface TacticalProfile {leaderId:string;leaderName:string;style:import('../types').LeadershipStyle;calling:number;coordination:number;aggression:number;risk:number;rotationLead:number;objectivePriority:number;flank:number;decisionInterval:number;}
 export interface ExtractionSite extends Point {id:string;name:string;opens:number;capacity:number;used:number;final:boolean;region:number;}
